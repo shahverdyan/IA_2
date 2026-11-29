@@ -1,63 +1,63 @@
-(deftemplate actividad-programada
-    (slot persona)
-    (slot tipo-ejercicio)
+(deftemplate ActividadProgramada
+    (slot Persona)
+    (slot TipoEjercicio)
     (slot frecuencia)
-    (slot duracion-o-carga)
-    (slot supervision) ; si, no, cuidador
+    (slot DuracionOCarga)
+    (slot Supervision) ; si, no, cuidador
 )
 
 (deffacts casos-prueba-actividades
     ;; Cas 1: Activitat per a Juan (Sedentari)
-    (actividad-programada
-        (persona Juan)
-        (tipo-ejercicio "Caminata rapida, fuerza 2 dias no consecutivos, equilibrio y estiramientos")
+    (ActividadProgramada
+        (Persona Juan)
+        (TipoEjercicio "Caminata rapida, fuerza 2 dias no consecutivos, equilibrio y estiramientos")
         (frecuencia "6 dias/semana (lunes a sabado)")
-        (duracion-o-carga "30 minutos/dia")
-        (supervision no)
+        (DuracionOCarga "30 minutos/dia")
+        (Supervision no)
     )
 
     ;; Cas 2: Activitat per a Maria (Fràgil)
-    (actividad-programada
-        (persona Maria)
-        (tipo-ejercicio "Entrenamiento de fuerza y potencia individualizado")
+    (ActividadProgramada
+        (Persona Maria)
+        (TipoEjercicio "Entrenamiento de fuerza y potencia individualizado")
         (frecuencia "2-3 dias/semana")
-        (duracion-o-carga "8-10 repeticiones (20 RM) progresando a 4-6 repeticiones (15 RM)")
-        (supervision si)
+        (DuracionOCarga "8-10 repeticiones (20 RM) progresando a 4-6 repeticiones (15 RM)")
+        (Supervision si)
     )
 
     ;; Cas 3: Activitat per a Antonio (Dependència lleu)
-    (actividad-programada
-        (persona Antonio)
-        (tipo-ejercicio "Fisioterapia preventiva, paseos acompanados y equilibrio con apoyo")
+    (ActividadProgramada
+        (Persona Antonio)
+        (TipoEjercicio "Fisioterapia preventiva, paseos acompanados y equilibrio con apoyo")
         (frecuencia "3-4 dias/semana")
-        (duracion-o-carga "20-25 minutos con reduccion progresiva de apoyo")
-        (supervision si)
+        (DuracionOCarga "20-25 minutos con reduccion progresiva de apoyo")
+        (Supervision si)
     )
 
     ;; Cas 4: Activitat per a Carmen (Molt dependent)
-    (actividad-programada
-        (persona Carmen)
-        (tipo-ejercicio "Cambios posturales en cama, sedestacion y paseos cortos con andador")
+    (ActividadProgramada
+        (Persona Carmen)
+        (TipoEjercicio "Cambios posturales en cama, sedestacion y paseos cortos con andador")
         (frecuencia "Diaria (microsesiones)")
-        (duracion-o-carga "5-10 minutos segun tolerancia al esfuerzo")
-        (supervision cuidador)
+        (DuracionOCarga "5-10 minutos segun tolerancia al esfuerzo")
+        (Supervision cuidador)
     )
 
     ;; Cas 5: Activitat per a Elena (Cuidadora)
-    (actividad-programada
-        (persona Elena)
-        (tipo-ejercicio "Gimnasia grupal de fuerza de tronco, brazos, piernas y equilibrio")
+    (ActividadProgramada
+        (Persona Elena)
+        (TipoEjercicio "Gimnasia grupal de fuerza de tronco, brazos, piernas y equilibrio")
         (frecuencia "2-3 dias/semana")
-        (duracion-o-carga "45-60 minutos/sesion")
-        (supervision si)
+        (DuracionOCarga "45-60 minutos/sesion")
+        (Supervision si)
     )
 
     ;; Cas 6: Activitat per a Josep (Actiu)
-    (actividad-programada
-        (persona Josep)
-        (tipo-ejercicio "Natacion suave o bicicleta estatica combinada con yoga adaptado")
+    (ActividadProgramada
+        (Persona Josep)
+        (TipoEjercicio "Natacion suave o bicicleta estatica combinada con yoga adaptado")
         (frecuencia "4-5 dias/semana")
-        (duracion-o-carga "40 minutos a intensidad moderada")
-        (supervision no)
+        (DuracionOCarga "40 minutos a intensidad moderada")
+        (Supervision no)
     )
 )
