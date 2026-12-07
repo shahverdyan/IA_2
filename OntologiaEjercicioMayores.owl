@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/ontologia-ejercicio-mayores#"
+     xml:base="http://www.semanticweb.org/ontologia-ejercicio-mayores"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+
+  <owl:Ontology rdf:about="http://www.semanticweb.org/ontologia-ejercicio-mayores">
+    <rdfs:label xml:lang="es">Ontología de ejercicio físico para personas mayores</rdfs:label>
+    <rdfs:comment xml:lang="es">Versión inicial basada en el enunciado del problema de la práctica SBC. Las recomendaciones clínicas específicas deben completarse y justificarse con las guías fuente.</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- Clases principales -->
+  <owl:Class rdf:about="#Persona"/>
+  <owl:Class rdf:about="#PersonaMayor"><rdfs:subClassOf rdf:resource="#Persona"/></owl:Class>
+  <owl:Class rdf:about="#PerfilDeSalud"/>
+  <owl:Class rdf:about="#EnfermedadOCircunstancia"/>
+  <owl:Class rdf:about="#EnfermedadCrónica"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaCardiovascular"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaRespiratorio"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#Diabetes"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#Obesidad"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#Osteoporosis"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#ColesterolElevado"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaMusculoesquelético"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+  <owl:Class rdf:about="#AntecedenteDeCaída"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaDeMovilidad"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+
+  <owl:Class rdf:about="#NivelDeFormaFísica"/>
+  <owl:Class rdf:about="#Sedentario"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+  <owl:Class rdf:about="#NivelInicial"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+  <owl:Class rdf:about="#NivelDeMejora"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+  <owl:Class rdf:about="#NivelDeMantenimiento"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+
+  <owl:Class rdf:about="#ProgramaDeEjercicio"/>
+  <owl:Class rdf:about="#SesiónDeEjercicio"/>
+  <owl:Class rdf:about="#ActividadFísica"/>
+  <owl:Class rdf:about="#Ejercicio"><rdfs:subClassOf rdf:resource="#ActividadFísica"/></owl:Class>
+  <owl:Class rdf:about="#Deporte"><rdfs:subClassOf rdf:resource="#ActividadFísica"/></owl:Class>
+  <owl:Class rdf:about="#ActividadCotidiana"><rdfs:subClassOf rdf:resource="#ActividadFísica"/></owl:Class>
+  <owl:Class rdf:about="#TipoDeEjercicio"/>
+  <owl:Class rdf:about="#Calentamiento"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioAeróbico"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioDeFuerza"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioDeEquilibrio"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioDeFlexibilidad"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+
+  <owl:Class rdf:about="#ObjetivoDeEjercicio"/>
+  <owl:Class rdf:about="#Resistencia"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#FortalecimientoMuscular"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#Equilibrio"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#Flexibilidad"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+
+  <owl:Class rdf:about="#FaseDeSesión"/>
+  <owl:Class rdf:about="#InicioSuave"><rdfs:subClassOf rdf:resource="#FaseDeSesión"/></owl:Class>
+  <owl:Class rdf:about="#ProgresiónDelEsfuerzo"><rdfs:subClassOf rdf:resource="#FaseDeSesión"/></owl:Class>
+  <owl:Class rdf:about="#Finalización"><rdfs:subClassOf rdf:resource="#FaseDeSesión"/></owl:Class>
+  <owl:Class rdf:about="#ParámetroDeSesión"/>
+  <owl:Class rdf:about="#InstrumentoDeMedición"/>
+  <owl:Class rdf:about="#EscalaDeBorg"><rdfs:subClassOf rdf:resource="#InstrumentoDeMedición"/></owl:Class>
+  <owl:Class rdf:about="#Recomendación"/>
+  <owl:Class rdf:about="#Contraindicación"/>
+  <owl:Class rdf:about="#Riesgo"/>
+  <owl:Class rdf:about="#Síntoma"/>
+  <owl:Class rdf:about="#FuenteDocumental"/>
+
+  <!-- Propiedades de objeto -->
+  <owl:ObjectProperty rdf:about="#tienePerfilDeSalud"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="#PerfilDeSalud"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#presentaCondicion"><rdfs:domain rdf:resource="#PerfilDeSalud"/><rdfs:range rdf:resource="#EnfermedadOCircunstancia"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#tieneNivelDeForma"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="#NivelDeFormaFísica"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#recibePrograma"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="#ProgramaDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#incluyeSesion"><rdfs:domain rdf:resource="#ProgramaDeEjercicio"/><rdfs:range rdf:resource="#SesiónDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#incluyeActividad"><rdfs:domain rdf:resource="#SesiónDeEjercicio"/><rdfs:range rdf:resource="#ActividadFísica"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#esDeTipo"><rdfs:domain rdf:resource="#Ejercicio"/><rdfs:range rdf:resource="#TipoDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#persigueObjetivo"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#ObjetivoDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#seRealizaEnFase"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#FaseDeSesión"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#recomendadaPara"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#PerfilDeSalud"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#contraindicadaPara"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#EnfermedadOCircunstancia"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#ayudaAPrevenir"><rdfs:domain rdf:resource="#ObjetivoDeEjercicio"/><rdfs:range rdf:resource="#Riesgo"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#ayudaAMejorar"><rdfs:domain rdf:resource="#ObjetivoDeEjercicio"/><rdfs:range rdf:resource="#Síntoma"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#seBasaEn"><rdfs:domain rdf:resource="#Recomendación"/><rdfs:range rdf:resource="#FuenteDocumental"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#usaInstrumento"><rdfs:domain rdf:resource="#PerfilDeSalud"/><rdfs:range rdf:resource="#InstrumentoDeMedición"/></owl:ObjectProperty>
+
+  <!-- Propiedades de datos -->
+  <owl:DatatypeProperty rdf:about="#edadAnios"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#duracionMinutos"><rdfs:domain rdf:resource="#SesiónDeEjercicio"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#diasPorSemana"><rdfs:domain rdf:resource="#ProgramaDeEjercicio"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#nivelEsfuerzo"><rdfs:domain rdf:resource="#SesiónDeEjercicio"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#ordenEnSesion"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#descripcion"><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#nombre"><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#puntuacionBorg"><rdfs:domain rdf:resource="#PerfilDeSalud"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/></owl:DatatypeProperty>
+
+  <!-- Restricciones del enunciado -->
+  <owl:Class rdf:about="#PersonaMayor">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="#edadAnios"/>
+        <owl:someValuesFrom>
+          <rdfs:Datatype>
+            <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            <owl:withRestrictions>
+              <rdf:Description>
+                <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</xsd:minInclusive>
+              </rdf:Description>
+            </owl:withRestrictions>
+          </rdfs:Datatype>
+        </owl:someValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="#ProgramaDeEjercicio">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="#diasPorSemana"/>
+        <owl:someValuesFrom>
+          <rdfs:Datatype>
+            <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            <owl:withRestrictions>
+              <rdf:Description><xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</xsd:minInclusive></rdf:Description>
+              <rdf:Description><xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</xsd:maxInclusive></rdf:Description>
+            </owl:withRestrictions>
+          </rdfs:Datatype>
+        </owl:someValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="#SesiónDeEjercicio">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="#duracionMinutos"/>
+        <owl:someValuesFrom>
+          <rdfs:Datatype>
+            <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            <owl:withRestrictions>
+              <rdf:Description><xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30</xsd:minInclusive></rdf:Description>
+              <rdf:Description><xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">90</xsd:maxInclusive></rdf:Description>
+            </owl:withRestrictions>
+          </rdfs:Datatype>
+        </owl:someValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+</rdf:RDF>
