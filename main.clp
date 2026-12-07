@@ -1,255 +1,517 @@
-; Punto de entrada autonomo del prototipo SBC.
-; Cargar solo este archivo en CLIPS para evitar redefinir las plantillas
-; de los modulos aun incompletos.
-; La salida es una clasificacion funcional para orientar ejercicio,
-; nunca un diagnostico clinico.
+; SBC de ejercicio para mayores. Ejecutar en CLIPS 6.4.2.
 
+; -----------------------------------------------------------------------------
+; 1. Modelo de datos
+; -----------------------------------------------------------------------------
+
+; Los simbolos representan respuestas declaradas. Una lista explicitamente
+; vacia indica "ninguno"; una respuesta omitida sigue siendo desconocida.
 (deftemplate Persona
-  (slot id (type SYMBOL))
-  (slot edad (type INTEGER) (range 65 120))
-  (slot autonomia (type SYMBOL)
-    (allowed-values independiente ayuda_parcial dependiente desconocida))
-  (slot caidasRecientes (type SYMBOL)
-    (allowed-values si no desconocido))
-  (slot diasActividadHabitual (type INTEGER) (range 0 7))
-  (slot diasDisponibles (type INTEGER) (range 0 7))
-  (slot minutosActividadHabitual (type INTEGER) (range 0 1440))
-  (slot minutosDisponibles (type INTEGER) (range 0 1440))
-  (slot movilidad (type SYMBOL)
-    (allowed-values sin_limitacion limitada desconocida))
-  (slot supervisionDisponible (type SYMBOL)
-    (allowed-values si no desconocido))
-  (slot autorizacionMedica (type SYMBOL)
-    (allowed-values si no no_necesaria desconocida))
-  ; Valores declarados: cardiovascular, respiratoria, diabetes,
-  ; obesidad, osteoporosis, colesterol, musculoesqueletica.
-  (multislot tieneCondicion (type SYMBOL))
-  (multislot disponeMaterial (type SYMBOL))
-)
+  ; Identificacion y situacion funcional.
+  (slot id (type SYMBOL) (default ?NONE))
+  (slot edad (type INTEGER) (range 65 120) (default ?NONE))
+  (slot autonomia
+    (allowed-symbols independiente ayuda_parcial dependiente desconocida)
+    (default desconocida))
+  (slot caidasRecientes
+    (allowed-symbols si no desconocido)
+    (default desconocido))
+  (slot movilidad
+    (allowed-symbols sin_limitacion limitada desconocida)
+    (default desconocida))
+  (slot supervisionDisponible
+    (allowed-symbols si no desconocido)
+    (default desconocido))
+  (slot autorizacionMedica
+    (allowed-symbols si no no_necesaria desconocida)
+    (default desconocida))
 
-(deftemplate valoracion
+  ; Actividad habitual y disponibilidad. El valor -1 indica que no se ha respondido.
+  (slot diasActividadHabitual (type INTEGER) (range -1 7) (default -1))
+  (slot minutosActividadHabitual (type INTEGER) (range -1 1440) (default -1))
+  (slot diasDisponibles (type INTEGER) (range -1 7) (default -1))
+  (slot minutosDisponibles (type INTEGER) (range -1 1440) (default -1))
+
+  ; Tiempo total asumible, incluidas pausas. En perfiles clinicos recoger
+  ; los limites de la pauta profesional, tambien para los dias disponibles.
+  (slot minutosTolerados (type INTEGER) (range -1 1440) (default -1))
+
+  (multislot disponeMaterial (type SYMBOL) (default desconocido))
+  (multislot tieneCondicion (type SYMBOL) (default desconocida))
+  ; Actividades indicadas para esta persona considerando TODAS sus condiciones.
+  (multislot actividadesIndicadas (type SYMBOL)))
+
+(deftemplate valoracion (slot persona) (slot perfil))
+(deftemplate factor (slot persona) (slot tipo))
+(deftemplate objetivo (slot persona) (slot tipo))
+(deftemplate prioridad (slot persona) (slot tipo))
+(deftemplate aviso (slot persona) (slot mensaje))
+(deftemplate bloqueo (slot persona) (slot motivo))
+
+(deftemplate actividad
+  (slot id)
+  (slot familia)
+  (slot objetivo)
+  (multislot material)
+  (slot precisaAutonomia (default no))
+  (slot precisaSupervision (default no))
+  (multislot evitar)
+  (slot tecnica)
+  (slot fuente))
+
+(deftemplate pauta
+  (slot condicion)
+  (slot objetivo)
+  (slot precaucion)
+  (slot fuente))
+
+(deftemplate exclusion (slot persona) (slot actividad) (slot motivo))
+
+(deftemplate candidata (slot persona) (slot actividad) (slot familia))
+
+(deftemplate sesion
   (slot persona)
-  (slot perfil)
-  (slot supervision)
-  (slot motivo)
-)
-(deftemplate objetivo
-  (slot persona)
-  (slot tipo)
-  (slot descripcion (type STRING))
-)
-(deftemplate aviso
-  (slot persona)
-  (slot tipo)
-  (slot mensaje (type STRING))
-)
+  (slot dia)
+  (slot calentamiento)
+  (slot cierre)
+  (slot aerobica)
+  (slot complemento)
+  (slot inicio)
+  (slot principal)
+  (slot funcional)
+  (slot final)
+  (slot total))
 
-; SUBPROBLEMA 1: datos imprescindibles desconocidos
-(defrule revisar-autonomia-desconocida
-  (declare (salience 100))
-  (Persona (id ?id) (autonomia desconocida))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil incompleto)
-                     (supervision pendiente) (motivo falta-autonomia)))
-  (assert (aviso (persona ?id) (tipo completar-datos)
-                 (mensaje "Indicar el nivel de autonomia antes de planificar.")))
-)
-(defrule revisar-movilidad-desconocida
-  (declare (salience 100))
-  (Persona (id ?id) (movilidad desconocida))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil incompleto)
-                     (supervision pendiente) (motivo falta-movilidad)))
-  (assert (aviso (persona ?id) (tipo completar-datos)
-                 (mensaje "Indicar la situacion de movilidad antes de planificar.")))
-)
-(defrule revisar-caidas-desconocidas
-  (declare (salience 100))
-  (Persona (id ?id) (caidasRecientes desconocido))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil incompleto)
-                     (supervision pendiente) (motivo falta-dato-caidas)))
-  (assert (aviso (persona ?id) (tipo completar-datos)
-                 (mensaje "Aclarar si ha habido caidas recientes.")))
-)
+; -----------------------------------------------------------------------------
+; 2. Catalogo de actividades y pautas de las guias
+; -----------------------------------------------------------------------------
 
-; SUBPROBLEMA 2: seguridad funcional
-(defrule perfil-precaucion-caidas
-  (declare (salience 90))
-  (Persona (id ?id) (caidasRecientes si))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil precaucion)
-                     (supervision requerida) (motivo caidas-recientes)))
-  (assert (objetivo (persona ?id) (tipo equilibrio)
-    (descripcion "Priorizar equilibrio y coordinacion; usar apoyo o supervision si hay inestabilidad o caidas recientes.")))
-)
-(defrule perfil-precaucion-movilidad
-  (declare (salience 90))
-  (Persona (id ?id) (movilidad limitada))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil precaucion)
-                     (supervision requerida) (motivo movilidad-limitada)))
-  (assert (objetivo (persona ?id) (tipo movilidad-funcional)
-    (descripcion "Elegir actividades funcionales que se puedan realizar con la movilidad actual, sin dolor y con el apoyo necesario.")))
-)
-(defrule perfil-precaucion-dependencia
-  (declare (salience 90))
-  (Persona (id ?id) (autonomia dependiente))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil precaucion)
-                     (supervision requerida) (motivo dependencia)))
-  (assert (aviso (persona ?id) (tipo seguridad)
-    (mensaje "Adaptar la propuesta y valorar supervision adecuada.")))
-)
+; Las paginas son las del visor PDF (empezando por 1).
+(deffacts conocimiento
 
-; SUBPROBLEMA 3: condiciones declaradas, no diagnosticadas por el sistema
-(defrule condicion-requiere-revision
-  (declare (salience 80))
-  (Persona (id ?id) (tieneCondicion $?cond)
-           (autorizacionMedica desconocida))
-  (test (> (length$ ?cond) 0))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil revision-profesional)
-                     (supervision pendiente) (motivo condicion-declarada)))
-  (assert (aviso (persona ?id) (tipo revision-profesional)
-    (mensaje "Revisar las indicaciones aplicables antes de concretar ejercicios e intensidad.")))
-)
-(defrule condicion-con-indicacion
-  (declare (salience 75))
-  (Persona (id ?id) (tieneCondicion $?cond)
-           (autorizacionMedica si))
-  (test (> (length$ ?cond) 0))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil adaptado)
-                     (supervision segun-indicacion) (motivo condicion-declarada)))
-  (assert (aviso (persona ?id) (tipo adaptacion)
-    (mensaje "Aplicar las indicaciones profesionales y las recomendaciones de las fuentes.")))
-)
-(defrule condicion-sin-indicacion
-  (declare (salience 75))
-  (Persona (id ?id) (tieneCondicion $?cond)
-           (autorizacionMedica no))
-  (test (> (length$ ?cond) 0))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil revision-profesional)
-                     (supervision pendiente) (motivo falta-indicacion)))
-  (assert (aviso (persona ?id) (tipo revision-profesional)
-    (mensaje "No concretar un plan personalizado hasta aclarar las indicaciones.")))
-)
+  ; Inicio y vuelta a la calma.
+  (actividad (id movilidad_hombros) (familia inicio) (objetivo movilidad)
+    (tecnica "Movilidad suave de hombros, progresiva, con descansos y sin forzar.")
+    (fuente "HRU Malaga PDF 9-11"))
 
-; SUBPROBLEMA 4: perfil inicial
-(defrule perfil-inicial
-  (declare (salience 10))
-  (Persona (id ?id) (autonomia independiente)
-           (caidasRecientes no) (movilidad sin_limitacion)
-           (tieneCondicion))
-  (not (valoracion (persona ?id)))
-  =>
-  (assert (valoracion (persona ?id) (perfil inicial)
-                     (supervision no-determinada)
-                     (motivo sin-factores-de-precaucion-declarados)))
-  (assert (objetivo (persona ?id) (tipo condicion-fisica-general)
-    (descripcion "Combinar resistencia, fortalecimiento, flexibilidad y equilibrio de acuerdo con la valoracion.")))
-)
-(defrule sedentarismo-progresion-gradual
-  (Persona (id ?id) (diasActividadHabitual 0))
-  (valoracion (persona ?id) (perfil inicial))
-  (not (objetivo (persona ?id) (tipo progresion-gradual)))
-  =>
-  (assert (objetivo (persona ?id) (tipo progresion-gradual)
-    (descripcion "Plantear progresion gradual de actividad desde periodos breves hacia actividad moderada.")))
-)
+  (actividad (id estirar_munecas) (familia cierre) (objetivo flexibilidad)
+    (tecnica "Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque.")
+    (fuente "SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7"))
 
-; SUBPROBLEMA 5: imprimir resultados
-(defrule mostrar-valoracion
+  ; Resistencia aerobica.
+  (actividad (id paseo) (familia aerobica) (objetivo resistencia)
+    (precisaAutonomia si) (evitar neuropatia_pies)
+    (tecnica "Caminar en llano a un ritmo tolerado.")
+    (fuente "SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56"))
+
+  (actividad (id paseo_asistido) (familia aerobica) (objetivo resistencia)
+    (precisaSupervision si) (evitar neuropatia_pies)
+    (tecnica "Paseos cortos en llano con la ayuda necesaria y descansos.")
+    (fuente "Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56"))
+
+  (actividad (id bici_estatica) (familia aerobica) (objetivo resistencia)
+    (material bicicleta_estatica)
+    (tecnica "Pedaleo en bicicleta estatica segun tolerancia.")
+    (fuente "HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56"))
+
+  ; Fuerza, equilibrio y flexibilidad.
+  (actividad (id levantarse_silla) (familia fuerza) (objetivo fuerza)
+    (material silla)
+    (tecnica "Sentarse y levantarse de una silla estable, usando los brazos si precisa.")
+    (fuente "Ayuntamiento Madrid PDF 31, 49"))
+
+  (actividad (id equilibrio_apoyo) (familia equilibrio) (objetivo equilibrio)
+    (material silla)
+    (tecnica "Alternar el apoyo sobre cada pie con el respaldo de una silla estable.")
+    (fuente "Ayuntamiento Madrid PDF 34"))
+
+  (actividad (id estirar_muslo) (familia flexibilidad) (objetivo flexibilidad)
+    (material banco) (evitar protesis_cadera_reciente)
+    (tecnica "Estirar la parte posterior del muslo sentado en el banco, alternando piernas.")
+    (fuente "SEGG/Caja Madrid PDF 23"))
+
+  (actividad (id estirar_pantorrillas) (familia flexibilidad) (objetivo flexibilidad)
+    (material pared)
+    (tecnica "Estirar las pantorrillas alternando piernas con las manos en la pared.")
+    (fuente "SEGG/Caja Madrid PDF 24"))
+
+  ; Objetivos y precauciones por condicion declarada.
+  (pauta (condicion cardiovascular) (objetivo resistencia)
+    (precaucion "Respetar el esfuerzo y la frecuencia indicados; suspender ante dolor precordial.")
+    (fuente "HRU Malaga PDF 7-8"))
+
+  (pauta (condicion diabetes) (objetivo resistencia)
+    (precaucion "Seguir el plan personal de control de glucemia y cuidado de los pies.")
+    (fuente "Guia Riesgo Cardiovascular PDF 48-53"))
+
+  (pauta (condicion neuropatia_pies) (objetivo resistencia)
+    (precaucion "Neuropatia con perdida de sensibilidad declarada: se prioriza el pedaleo para reducir traumatismos en los pies.")
+    (fuente "Ejercicio fisico es salud PDF 53, 56"))
+
+  (pauta (condicion osteoporosis) (objetivo fuerza)
+    (precaucion "Evitar impacto excesivo y cuidar la postura durante el fortalecimiento.")
+    (fuente "Ejercicio fisico es salud PDF 68"))
+
+  (pauta (condicion protesis_cadera_reciente) (objetivo flexibilidad)
+    (precaucion "Se omite el estiramiento posterior del muslo en banco en esta fase.")
+    (fuente "SEGG/Caja Madrid PDF 23"))
+
+  (pauta (condicion colesterol) (objetivo resistencia)
+    (precaucion "Escoger actividad aerobica compatible con la pauta individual.")
+    (fuente "SEGG/Caja Madrid PDF 10"))
+
+  (pauta (condicion obesidad) (objetivo resistencia)
+    (precaucion "Adaptar el ejercicio aerobico a la capacidad actual.")
+    (fuente "Ejercicio fisico es salud cap. 5"))
+
+  (pauta (condicion respiratoria) (objetivo resistencia)
+    (precaucion "Aclarar tipo de afeccion y esfuerzo indicado; la guia describe EPOC.")
+    (fuente "Ejercicio fisico es salud cap. 7"))
+
+  (pauta (condicion musculoesqueletica) (objetivo movilidad)
+    (precaucion "Elegir solo movimientos indicados para la articulacion afectada.")
+    (fuente "Ayuntamiento Madrid PDF 49; Ejercicio fisico es salud cap. 11")))
+
+; -----------------------------------------------------------------------------
+; 3. Comprobacion de datos y disponibilidad
+; -----------------------------------------------------------------------------
+
+(defrule faltan-datos
+  (Persona (id ?p) (autonomia ?a) (movilidad ?m) (caidasRecientes ?c)
+    (diasActividadHabitual ?d) (minutosActividadHabitual ?h)
+    (diasDisponibles ?n) (minutosDisponibles ?t) (minutosTolerados ?l)
+    (tieneCondicion $?cond) (disponeMaterial $?mat))
+  (test
+    (or (eq ?a desconocida)
+        (eq ?m desconocida)
+        (eq ?c desconocido)
+        (< (min ?d ?h ?n ?t ?l) 0)
+        (member$ desconocida ?cond)
+        (member$ desconocido ?mat)
+        (neq (= ?d 0) (= ?h 0))))
+  =>
+  (assert
+    (bloqueo (persona ?p)
+      (motivo "Completar los datos funcionales, el tiempo tolerado y los recursos; revisar la coherencia de dias y minutos habituales."))))
+
+(defrule disponibilidad-insuficiente
+  (Persona (id ?p) (diasDisponibles ?d) (minutosDisponibles ?t) (minutosTolerados ?l))
+  (test
+    (or (and (>= ?d 0) (< ?d 3))
+        (and (>= ?t 0) (< ?t 30))
+        (and (>= ?l 0) (< ?l 30))))
+  =>
+  (assert
+    (bloqueo (persona ?p)
+      (motivo "La disponibilidad o tolerancia no permite tres sesiones de 30 minutos."))))
+
+; -----------------------------------------------------------------------------
+; 4. Factores, supervision y objetivos
+; -----------------------------------------------------------------------------
+
+(defrule registrar-condicion
+  (Persona (id ?p) (tieneCondicion $? ?c $?))
+  =>
+  (assert (factor (persona ?p) (tipo ?c))))
+
+(defrule registrar-caida
+  (Persona (id ?p) (caidasRecientes si))
+  =>
+  (assert (factor (persona ?p) (tipo caidas))))
+
+(defrule registrar-movilidad
+  (Persona (id ?p) (movilidad limitada))
+  =>
+  (assert (factor (persona ?p) (tipo movilidad-limitada))))
+
+(defrule registrar-ayuda
+  (Persona (id ?p) (autonomia ?a&ayuda_parcial|dependiente))
+  =>
+  (assert (factor (persona ?p) (tipo ?a))))
+
+(defrule registrar-inactividad
+  (Persona (id ?p) (diasActividadHabitual 0))
+  =>
+  (assert (factor (persona ?p) (tipo sedentarismo))))
+
+(defrule precaucion-funcional
+  (factor (persona ?p) (tipo caidas|movilidad-limitada|ayuda_parcial|dependiente))
+  =>
+  (assert (factor (persona ?p) (tipo requiere-supervision))))
+
+(defrule falta-supervision
+  (factor (persona ?p) (tipo requiere-supervision))
+  (Persona (id ?p) (supervisionDisponible ~si))
+  =>
+  (assert
+    (bloqueo (persona ?p)
+      (motivo "Falta la supervision requerida para este perfil."))))
+
+(defrule aplicar-pauta
+  (factor (persona ?p) (tipo ?c))
+  (pauta (condicion ?c) (objetivo ?o) (precaucion ?a) (fuente ?f))
+  =>
+  (assert (objetivo (persona ?p) (tipo ?o)))
+  (assert (prioridad (persona ?p) (tipo ?o)))
+  (assert
+    (aviso (persona ?p)
+      (mensaje (str-cat ?a " [" ?f "]")))))
+
+(defrule falta-pauta
+  (Persona (id ?p) (autonomia ?a) (tieneCondicion $?c)
+    (autorizacionMedica ?ok) (actividadesIndicadas $?permitidas))
+  (test (or (eq ?ok no)
+    (and (or (> (length$ ?c) 0) (eq ?a dependiente))
+         (or (neq ?ok si) (= (length$ ?permitidas) 0)))))
+  =>
+  (assert
+    (bloqueo (persona ?p)
+      (motivo "Revisar la indicacion profesional y las actividades permitidas."))))
+
+(defrule condicion-no-cubierta
+  (Persona (id ?p) (tieneCondicion $? ?c&~desconocida&~lesion_pie_diabetico&~dolor_precordial $?))
+  (not (pauta (condicion ?c)))
+  =>
+  (assert
+    (bloqueo (persona ?p)
+      (motivo (str-cat "Condicion sin pauta en el catalogo: " ?c)))))
+
+(defrule suspension
+  (factor (persona ?p) (tipo ?c&lesion_pie_diabetico|dolor_precordial))
+  =>
+  (assert
+    (bloqueo (persona ?p)
+      (motivo (str-cat "Suspender y revisar la situacion declarada: " ?c " [Riesgo Cardiovascular PDF 50; HRU Malaga PDF 7]")))))
+
+(defrule objetivo-caidas
+  (factor (persona ?p) (tipo caidas))
+  =>
+  (assert (prioridad (persona ?p) (tipo equilibrio))))
+
+(defrule objetivo-sedentarismo
+  (factor (persona ?p) (tipo sedentarismo))
+  =>
+  (assert (objetivo (persona ?p) (tipo progresion-gradual)))
+  (assert
+    (aviso (persona ?p)
+      (mensaje "Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32]."))))
+
+(defrule objetivos-generales
+  (Persona (id ?p))
+  =>
+  (foreach ?o (create$ resistencia equilibrio fuerza flexibilidad movilidad)
+    (assert (objetivo (persona ?p) (tipo ?o)))))
+
+; -----------------------------------------------------------------------------
+; 5. Seleccion de actividades compatibles
+; -----------------------------------------------------------------------------
+
+; Todos los vetos se calculan antes de admitir candidatos. Una indicacion
+; general nunca anula un veto de material, autonomia o condicion concurrente.
+(defrule excluir-por-condicion
+  (factor (persona ?p) (tipo ?c))
+  (actividad (id ?a) (evitar $? ?c $?) (fuente ?f))
+  =>
+  (assert
+    (exclusion (persona ?p) (actividad ?a)
+      (motivo (str-cat ?c " [" ?f "]")))))
+
+(defrule excluir-por-material
+  (Persona (id ?p) (disponeMaterial $?m))
+  (actividad (id ?a) (material $? ?f $?))
+  (test (not (member$ ?f ?m)))
+  =>
+  (assert
+    (exclusion (persona ?p) (actividad ?a)
+      (motivo (str-cat "Falta " ?f)))))
+
+(defrule excluir-por-autonomia
+  (factor (persona ?p) (tipo requiere-supervision))
+  (actividad (id ?a) (precisaAutonomia si))
+  =>
+  (assert
+    (exclusion (persona ?p) (actividad ?a)
+      (motivo "Requiere marcha autonoma."))))
+
+(defrule excluir-por-supervision
+  (Persona (id ?p) (supervisionDisponible ~si))
+  (actividad (id ?a) (precisaSupervision si))
+  =>
+  (assert
+    (exclusion (persona ?p) (actividad ?a)
+      (motivo "Requiere acompanamiento."))))
+
+(defrule excluir-fuera-de-indicacion
+  (Persona (id ?p) (actividadesIndicadas $?lista) (tieneCondicion $?cond) (autonomia ?au))
+  (actividad (id ?a))
+  (test (and (or (> (length$ ?lista) 0) (> (length$ ?cond) 0) (eq ?au dependiente))
+             (not (member$ ?a ?lista))))
+  =>
+  (assert
+    (exclusion (persona ?p) (actividad ?a)
+      (motivo "Fuera de las actividades indicadas."))))
+
+(defrule admitir-actividad
   (declare (salience -10))
-  (valoracion (persona ?id) (perfil ?perfil)
-              (supervision ?sup) (motivo ?motivo))
+  (actividad (id ?a) (familia ?f) (objetivo ?o))
+  (objetivo (persona ?p) (tipo ?o))
+  (not (exclusion (persona ?p) (actividad ?a)))
+  (not (bloqueo (persona ?p)))
   =>
-  (printout t crlf "Persona: " ?id
-    crlf "Perfil para planificar ejercicio: " ?perfil
-    crlf "Supervision: " ?sup
-    crlf "Motivo: " ?motivo crlf)
-)
-(defrule mostrar-objetivo
+  (assert (candidata (persona ?p) (actividad ?a) (familia ?f))))
+
+; -----------------------------------------------------------------------------
+; 6. Construccion de la semana
+; -----------------------------------------------------------------------------
+
+(deffunction >lex (?a ?b) (> (str-compare ?a ?b) 0))
+
+(deffunction opciones (?p ?grupo)
+  (bind ?lista (create$))
+  (do-for-all-facts ((?c candidata))
+    (and (eq ?c:persona ?p)
+         (if (eq ?grupo otros)
+           then (or (eq ?c:familia flexibilidad) (eq ?c:familia equilibrio))
+           else (eq ?c:familia ?grupo)))
+    (bind ?lista (create$ ?lista ?c:actividad)))
+
+  ; Ante varias alternativas de la misma fase, situar primero las vinculadas
+  ; a objetivos prioritarios. Conservar el resto para variar la semana.
+  (bind ?preferidas (create$))
+  (bind ?otras (create$))
+  (foreach ?id (sort >lex ?lista)
+    (if (any-factp ((?a actividad) (?pr prioridad))
+          (and (eq ?a:id ?id) (eq ?pr:persona ?p) (eq ?a:objetivo ?pr:tipo)))
+      then (bind ?preferidas (create$ ?preferidas ?id))
+      else (bind ?otras (create$ ?otras ?id))))
+
+  (return (create$ ?preferidas ?otras)))
+
+(deffunction rotar (?indice $?lista)
+  (return (nth$ (+ 1 (mod (- ?indice 1) (length$ ?lista))) ?lista)))
+
+; La agenda separa filtros (0), candidatas (-10), semana (-20) y salida (-40).
+; Las fases reservan tiempo de agenda, incluidas pausas y transiciones.
+; No son una dosis de repeticiones ni minutos de estiramiento continuo.
+(defrule construir-semana
   (declare (salience -20))
-  (objetivo (persona ?id) (tipo ?tipo) (descripcion ?desc))
+  (Persona (id ?p) (diasActividadHabitual ?d) (minutosActividadHabitual ?h)
+    (diasDisponibles ?n) (minutosDisponibles ?t) (minutosTolerados ?l))
+  (not (bloqueo (persona ?p)))
+  (not (sesion (persona ?p)))
   =>
-  (printout t "Objetivo [" ?id "]: " ?tipo " - " ?desc crlf)
-)
-(defrule mostrar-aviso
+  ; Reunir las opciones compatibles de cada fase.
+  (bind ?inicio (opciones ?p inicio))
+  (bind ?cierre (opciones ?p cierre))
+  (bind ?aer (opciones ?p aerobica))
+  (bind ?fuerza (opciones ?p fuerza))
+  (bind ?otros (opciones ?p otros))
+
+  (if (or (= (length$ ?inicio) 0)
+          (= (length$ ?cierre) 0)
+          (= (length$ ?aer) 0)
+          (= (length$ ?otros) 0)
+          (and (= (length$ ?aer) 1)
+               (= (+ (length$ ?otros) (length$ ?fuerza)) 1)))
+    then
+      (assert
+        (bloqueo (persona ?p)
+          (motivo "El catalogo compatible no permite una semana variada con todas las fases.")))
+    else
+      ; Politica didactica: conservar hasta 7 dias habituales, empezar por 3.
+      ; Madrid PDF 32: inicio aerobico breve y progresion segun tolerancia.
+      ; Riesgo Cardiovascular PDF 35-36: inicio y final progresivos (5-10 min).
+      ; El volumen habitual limita el bloque central. Subirlo requiere una
+      ; nueva valoracion de tolerancia, no solo el paso de un dia del calendario.
+      (bind ?dias (min ?n (max 3 ?d)))
+      (bind ?principal (min 30 (max 5 (div (* ?d ?h) ?dias)) (- (min ?t ?l) 25)))
+
+      (loop-for-count (?i 1 ?dias)
+        (bind ?a (rotar ?i ?aer))
+        (if (and (> (length$ ?fuerza) 0) (= (mod ?i 2) 1)
+                 ; Evitar fuerza en dias contiguos al repetir la semana.
+                 (not (and (= ?dias 7) (= ?i 7))))
+          then
+            (bind ?b (rotar (div (+ ?i 1) 2) ?fuerza))
+          else
+            (bind ?indice ?i)
+            (if (> (length$ ?fuerza) 0)
+              then (bind ?indice (max 1 (div ?i 2))))
+            (bind ?b (rotar ?indice ?otros)))
+
+        ; Distribuir sesiones a lo largo de la semana (dias relativos 1..7).
+        (bind ?dia (+ 1 (div (* (- ?i 1) 7) ?dias)))
+        (assert
+          (sesion
+            (persona ?p)
+            (dia ?dia)
+            (calentamiento (nth$ 1 ?inicio))
+            (cierre (nth$ 1 ?cierre))
+            (aerobica ?a)
+            (complemento ?b)
+            (inicio 10)
+            (principal ?principal)
+            (funcional 5)
+            (final 10)
+            (total (+ 25 ?principal)))))))
+
+; -----------------------------------------------------------------------------
+; 7. Valoracion final y resumen por persona
+; -----------------------------------------------------------------------------
+
+(defrule clasificar
   (declare (salience -30))
-  (aviso (persona ?id) (tipo ?tipo) (mensaje ?msg))
+  (Persona (id ?p) (tieneCondicion $?cond))
   =>
-  (printout t "Aviso [" ?id " / " ?tipo "]: " ?msg crlf)
-)
+  (bind ?perfil inicial)
+  (if (> (length$ ?cond) 0) then (bind ?perfil adaptado))
+  (if (any-factp ((?f factor)) (and (eq ?f:persona ?p) (eq ?f:tipo requiere-supervision)))
+    then (bind ?perfil precaucion))
+  (if (any-factp ((?b bloqueo)) (eq ?b:persona ?p)) then (bind ?perfil pendiente))
+  (assert (valoracion (persona ?p) (perfil ?perfil))))
 
-; Ejemplo de entrada:
-; (assert (Persona (id P1) (edad 72) (autonomia independiente)
-;   (caidasRecientes si) (diasActividadHabitual 0) (diasDisponibles 4)
-;   (minutosActividadHabitual 0) (minutosDisponibles 45)
-;   (movilidad sin_limitacion) (supervisionDisponible si)
-;   (autorizacionMedica desconocida) (tieneCondicion)
-;   (disponeMaterial silla)))
-; Ejecutar despues: (run)
+(deffunction explicar-actividad (?id)
+  (do-for-fact ((?a actividad)) (eq ?a:id ?id)
+    (printout t "    " ?id " (" ?a:objetivo "): " ?a:tecnica " [" ?a:fuente "]" crlf)))
 
-
-
-; OBJETIVOS DERIVADOS DE LAS GUIAS CONSULTADAS
-; Guia Ayuntamiento de Madrid, capitulo 3: fuerza, aeróbico, flexibilidad y equilibrio.
-; Guia cardiovascular HRU Malaga: esfuerzo moderado, control de FC, calentamiento
-; y vuelta a la calma; suspender ante dolor precordial o malestar.
-
-(defrule objetivo-fuerza-funcional
-  (valoracion (persona ?id) (perfil initial|inicial|adaptacion|precaucion))
-  (not (objetivo (persona ?id) (tipo fuerza-funcional)))
+(defrule mostrar-resumen
+  (declare (salience -40))
+  (valoracion (persona ?p) (perfil ?v))
   =>
-  (assert (objetivo (persona ?id) (tipo fuerza-funcional)
-    (descripcion "Fortalecimiento funcional adaptado para conservar fuerza y autonomia; ajustar carga al perfil.")))
-)
+  (printout t crlf "Persona: " ?p " | Perfil: " ?v crlf "Factores:")
+  (do-for-all-facts ((?f factor)) (eq ?f:persona ?p)
+    (printout t " " ?f:tipo))
 
-(defrule objetivo-flexibilidad
-  (valoracion (persona ?id) (perfil initial|inicial|adaptacion|precaucion))
-  (not (objetivo (persona ?id) (tipo flexibilidad)))
-  =>
-  (assert (objetivo (persona ?id) (tipo flexibilidad)
-    (descripcion "Movilidad y estiramientos suaves, regulares y sin movimientos bruscos.")))
-)
+  (printout t crlf "Objetivos:")
+  (do-for-all-facts ((?o objetivo)) (eq ?o:persona ?p)
+    (printout t " " ?o:tipo))
 
-(defrule objetivo-equilibrio-general
-  (valoracion (persona ?id) (perfil initial|inicial|adaptacion|precaucion))
-  (not (objetivo (persona ?id) (tipo equilibrio)))
-  =>
-  (assert (objetivo (persona ?id) (tipo equilibrio)
-    (descripcion "Considerar equilibrio y coordinacion; usar apoyo o supervision ante inestabilidad o caidas.")))
-)
+  (printout t crlf "Objetivos prioritarios:")
+  (do-for-all-facts ((?r prioridad)) (eq ?r:persona ?p)
+    (printout t " " ?r:tipo))
 
-(defrule objetivo-resistencia-sedentarismo
-  (Persona (id ?id) (diasActividadHabitual 0))
-  (valoracion (persona ?id) (perfil initial|inicial))
-  (not (objetivo (persona ?id) (tipo resistencia-aerobica)))
-  =>
-  (assert (objetivo (persona ?id) (tipo resistencia-aerobica)
-    (descripcion "Iniciar gradualmente y progresar hacia actividad moderada; la guia propone aumentar desde 5 minutos hasta unos 30, si se tolera.")))
-)
+  (printout t crlf "Avisos:" crlf)
+  (do-for-all-facts ((?a aviso)) (eq ?a:persona ?p)
+    (printout t "  " ?a:mensaje crlf))
+  (do-for-all-facts ((?b bloqueo)) (eq ?b:persona ?p)
+    (printout t "  " ?b:motivo crlf))
 
-(defrule objetivo-cardiorrespiratorio-con-autorizacion
-  (Persona (id ?id) (tieneCondicion $?cond) (autorizacionMedica si))
-  (test (member$ cardiovascular ?cond))
-  (valoracion (persona ?id) (perfil adaptado))
-  (not (objetivo (persona ?id) (tipo resistencia-aerobica-controlada)))
-  =>
-  (assert (objetivo (persona ?id) (tipo resistencia-aerobica-controlada)
-    (descripcion "Si el profesional ha indicado ejercicio aerobico, mantener intensidad moderada y respetar la frecuencia cardiaca prescrita; parar ante dolor en el pecho, mareo o malestar.")))
-)
+  (printout t "Actividades excluidas:" crlf)
+  (do-for-all-facts ((?e exclusion)) (eq ?e:persona ?p)
+    (printout t "  " ?e:actividad ": " ?e:motivo crlf))
 
-
+  (printout t "Sesiones:" crlf)
+  (if (eq ?v pendiente)
+    then
+      (printout t "  Sin programa." crlf)
+    else
+      (printout t "  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada." crlf)
+      (do-for-all-facts ((?s sesion)) (eq ?s:persona ?p)
+        (printout t "  Dia " ?s:dia " (" ?s:total " min): " ?s:calentamiento " " ?s:inicio
+          " min, " ?s:aerobica " a ritmo tolerado, reduciendolo al finalizar, " ?s:principal " min, "
+          ?s:complemento " con pausas " ?s:funcional " min, "
+          ?s:cierre " y recuperacion " ?s:final " min." crlf)
+        (explicar-actividad ?s:calentamiento)
+        (explicar-actividad ?s:aerobica)
+        (explicar-actividad ?s:complemento)
+        (explicar-actividad ?s:cierre))))
