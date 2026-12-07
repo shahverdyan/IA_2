@@ -1,0 +1,770 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/ontologia-ejercicio-mayores#"
+     xml:base="http://www.semanticweb.org/ontologia-ejercicio-mayores"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+
+  <owl:Ontology rdf:about="http://www.semanticweb.org/ontologia-ejercicio-mayores">
+    <rdfs:label xml:lang="es">Ontología de ejercicio físico para personas mayores</rdfs:label>
+    <rdfs:comment xml:lang="es">Modelo del dominio y catálogo utilizado por el prototipo CLIPS. Los códigos de los individuos enlazan los datos del catálogo con las reglas.</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- Clases principales -->
+  <owl:Class rdf:about="#Persona"/>
+  <owl:Class rdf:about="#PersonaMayor"><rdfs:subClassOf rdf:resource="#Persona"/></owl:Class>
+  <owl:Class rdf:about="#PerfilDeSalud"/>
+  <owl:Class rdf:about="#EnfermedadOCircunstancia"/>
+  <owl:Class rdf:about="#EnfermedadCrónica"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaCardiovascular"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaRespiratorio"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#Diabetes"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#Obesidad"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#Osteoporosis"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#ColesterolElevado"><rdfs:subClassOf rdf:resource="#EnfermedadCrónica"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaMusculoesquelético"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+  <owl:Class rdf:about="#AntecedenteDeCaída"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+  <owl:Class rdf:about="#ProblemaDeMovilidad"><rdfs:subClassOf rdf:resource="#EnfermedadOCircunstancia"/></owl:Class>
+
+  <owl:Class rdf:about="#NivelDeFormaFísica"/>
+  <owl:Class rdf:about="#Sedentario"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+  <owl:Class rdf:about="#NivelInicial"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+  <owl:Class rdf:about="#NivelDeMejora"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+  <owl:Class rdf:about="#NivelDeMantenimiento"><rdfs:subClassOf rdf:resource="#NivelDeFormaFísica"/></owl:Class>
+
+  <owl:Class rdf:about="#ProgramaDeEjercicio"/>
+  <owl:Class rdf:about="#SesiónDeEjercicio"/>
+  <owl:Class rdf:about="#ActividadFísica"/>
+  <owl:Class rdf:about="#Ejercicio"><rdfs:subClassOf rdf:resource="#ActividadFísica"/></owl:Class>
+  <owl:Class rdf:about="#Deporte"><rdfs:subClassOf rdf:resource="#ActividadFísica"/></owl:Class>
+  <owl:Class rdf:about="#ActividadCotidiana"><rdfs:subClassOf rdf:resource="#ActividadFísica"/></owl:Class>
+  <owl:Class rdf:about="#TipoDeEjercicio"/>
+  <owl:Class rdf:about="#Calentamiento"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioAeróbico"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioDeFuerza"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioDeEquilibrio"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#EjercicioDeFlexibilidad"><rdfs:subClassOf rdf:resource="#TipoDeEjercicio"/></owl:Class>
+
+  <owl:Class rdf:about="#ObjetivoDeEjercicio"/>
+  <owl:Class rdf:about="#Resistencia"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#FortalecimientoMuscular"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#Equilibrio"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+  <owl:Class rdf:about="#Flexibilidad"><rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio"/></owl:Class>
+
+  <owl:Class rdf:about="#FaseDeSesión"/>
+  <owl:Class rdf:about="#InicioSuave"><rdfs:subClassOf rdf:resource="#FaseDeSesión"/></owl:Class>
+  <owl:Class rdf:about="#ProgresiónDelEsfuerzo"><rdfs:subClassOf rdf:resource="#FaseDeSesión"/></owl:Class>
+  <owl:Class rdf:about="#Finalización"><rdfs:subClassOf rdf:resource="#FaseDeSesión"/></owl:Class>
+  <owl:Class rdf:about="#ParámetroDeSesión"/>
+  <owl:Class rdf:about="#InstrumentoDeMedición"/>
+  <owl:Class rdf:about="#EscalaDeBorg"><rdfs:subClassOf rdf:resource="#InstrumentoDeMedición"/></owl:Class>
+  <owl:Class rdf:about="#Recomendación"/>
+  <owl:Class rdf:about="#Contraindicación"/>
+  <owl:Class rdf:about="#Riesgo"/>
+  <owl:Class rdf:about="#Síntoma"/>
+  <owl:Class rdf:about="#FuenteDocumental"/>
+
+  <!-- Propiedades de objeto -->
+  <owl:ObjectProperty rdf:about="#tienePerfilDeSalud"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="#PerfilDeSalud"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#presentaCondicion"><rdfs:domain rdf:resource="#PerfilDeSalud"/><rdfs:range rdf:resource="#EnfermedadOCircunstancia"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#tieneNivelDeForma"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="#NivelDeFormaFísica"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#recibePrograma"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="#ProgramaDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#incluyeSesion"><rdfs:domain rdf:resource="#ProgramaDeEjercicio"/><rdfs:range rdf:resource="#SesiónDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#incluyeActividad"><rdfs:domain rdf:resource="#SesiónDeEjercicio"/><rdfs:range rdf:resource="#ActividadFísica"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#esDeTipo"><rdfs:domain rdf:resource="#Ejercicio"/><rdfs:range rdf:resource="#TipoDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#persigueObjetivo"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#ObjetivoDeEjercicio"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#seRealizaEnFase"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#FaseDeSesión"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#recomendadaPara"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#PerfilDeSalud"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#contraindicadaPara"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="#EnfermedadOCircunstancia"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#ayudaAPrevenir"><rdfs:domain rdf:resource="#ObjetivoDeEjercicio"/><rdfs:range rdf:resource="#Riesgo"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#ayudaAMejorar"><rdfs:domain rdf:resource="#ObjetivoDeEjercicio"/><rdfs:range rdf:resource="#Síntoma"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#seBasaEn"><rdfs:domain rdf:resource="#Recomendación"/><rdfs:range rdf:resource="#FuenteDocumental"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#usaInstrumento"><rdfs:domain rdf:resource="#PerfilDeSalud"/><rdfs:range rdf:resource="#InstrumentoDeMedición"/></owl:ObjectProperty>
+
+  <!-- Propiedades de datos -->
+  <owl:DatatypeProperty rdf:about="#edadAnios"><rdfs:domain rdf:resource="#Persona"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#duracionMinutos"><rdfs:domain rdf:resource="#SesiónDeEjercicio"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#diasPorSemana"><rdfs:domain rdf:resource="#ProgramaDeEjercicio"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#nivelEsfuerzo"><rdfs:domain rdf:resource="#SesiónDeEjercicio"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#ordenEnSesion"><rdfs:domain rdf:resource="#ActividadFísica"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#descripcion"><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#nombre"><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#puntuacionBorg"><rdfs:domain rdf:resource="#PerfilDeSalud"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/></owl:DatatypeProperty>
+
+  <!-- Restricciones del enunciado -->
+  <owl:Class rdf:about="#PersonaMayor">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="#edadAnios"/>
+        <owl:someValuesFrom>
+          <rdfs:Datatype>
+            <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            <owl:withRestrictions rdf:parseType="Collection">
+              <rdf:Description>
+                <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</xsd:minInclusive>
+              </rdf:Description>
+            </owl:withRestrictions>
+          </rdfs:Datatype>
+        </owl:someValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="#ProgramaDeEjercicio">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="#diasPorSemana"/>
+        <owl:someValuesFrom>
+          <rdfs:Datatype>
+            <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            <owl:withRestrictions rdf:parseType="Collection">
+              <rdf:Description><xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</xsd:minInclusive></rdf:Description>
+              <rdf:Description><xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</xsd:maxInclusive></rdf:Description>
+            </owl:withRestrictions>
+          </rdfs:Datatype>
+        </owl:someValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <owl:Class rdf:about="#SesiónDeEjercicio">
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="#duracionMinutos"/>
+        <owl:someValuesFrom>
+          <rdfs:Datatype>
+            <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            <owl:withRestrictions rdf:parseType="Collection">
+              <rdf:Description><xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30</xsd:minInclusive></rdf:Description>
+              <rdf:Description><xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">90</xsd:maxInclusive></rdf:Description>
+            </owl:withRestrictions>
+          </rdfs:Datatype>
+        </owl:someValuesFrom>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+  <!-- Representación ejecutable del prototipo y catálogo de individuos -->
+
+  <owl:AnnotationProperty rdf:about="#representacionCLIPS" />
+  <owl:Class rdf:about="#PersonaMayor">
+    <representacionCLIPS xml:lang="es">Persona; id identifica la ficha y edad se expresa en años.</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#ActividadDeCatalogo">
+    <rdfs:subClassOf rdf:resource="#Ejercicio" />
+    <representacionCLIPS xml:lang="es">actividad</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#PautaDeEjercicio">
+    <rdfs:subClassOf rdf:resource="#Recomendación" />
+    <representacionCLIPS xml:lang="es">pauta</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#Material">
+    <representacionCLIPS xml:lang="es">Valores de Persona.disponeMaterial y actividad.material.</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#ValoracionDePlanificacion">
+    <representacionCLIPS xml:lang="es">valoracion</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#FactorDePlanificacion">
+    <representacionCLIPS xml:lang="es">factor</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#AvisoDePlanificacion">
+    <representacionCLIPS xml:lang="es">aviso</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#BloqueoDePlanificacion">
+    <representacionCLIPS xml:lang="es">bloqueo</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#SeleccionDeActividad" />
+  <owl:Class rdf:about="#ActividadCandidata">
+    <rdfs:subClassOf rdf:resource="#SeleccionDeActividad" />
+    <representacionCLIPS xml:lang="es">candidata</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#ExclusionDeActividad">
+    <rdfs:subClassOf rdf:resource="#SeleccionDeActividad" />
+    <representacionCLIPS xml:lang="es">exclusion</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#ProgramaDeEjercicio">
+    <representacionCLIPS xml:lang="es">programa; cada sesión se identifica por persona y día.</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#SesiónDeEjercicio">
+    <representacionCLIPS xml:lang="es">sesion</representacionCLIPS>
+  </owl:Class>
+  <owl:Class rdf:about="#MovilidadFuncional">
+    <rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio" />
+  </owl:Class>
+  <owl:Class rdf:about="#ProgresionGradual">
+    <rdfs:subClassOf rdf:resource="#ObjetivoDeEjercicio" />
+  </owl:Class>
+  <owl:Class rdf:about="#VueltaALaCalma">
+    <rdfs:subClassOf rdf:resource="#TipoDeEjercicio" />
+  </owl:Class>
+  <rdf:Description rdf:about="#edadAnios">
+    <representacionCLIPS xml:lang="es">Persona.edad</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#diasPorSemana">
+    <representacionCLIPS xml:lang="es">programa.diasPorSemana</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#duracionMinutos">
+    <representacionCLIPS xml:lang="es">sesion.total</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#incluyeSesion">
+    <representacionCLIPS xml:lang="es">programa.dias: cada día referencia sesion(persona, dia).</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#recibePrograma">
+    <representacionCLIPS xml:lang="es">programa.persona</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#presentaCondicion">
+    <representacionCLIPS xml:lang="es">Persona.tieneCondicion, a través de tienePerfilDeSalud.</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#persigueObjetivo">
+    <representacionCLIPS xml:lang="es">actividad.objetivo</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#esDeTipo">
+    <representacionCLIPS xml:lang="es">actividad.familia</representacionCLIPS>
+  </rdf:Description>
+  <owl:DatatypeProperty rdf:about="#autonomia">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">Persona.autonomia</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#caidasRecientes">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">Persona.caidasRecientes</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#movilidad">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">Persona.movilidad</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#supervisionDisponible">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">Persona.supervisionDisponible</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#autorizacionMedica">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">Persona.autorizacionMedica</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#diasActividadHabitual">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">Persona.diasActividadHabitual</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#minutosActividadHabitual">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">Persona.minutosActividadHabitual</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#diasDisponibles">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">Persona.diasDisponibles</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#minutosDisponibles">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">Persona.minutosDisponibles</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#minutosTolerados">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">Persona.minutosTolerados</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="#disponeMaterial">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="#Material" />
+    <representacionCLIPS xml:lang="es">Persona.disponeMaterial</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#actividadesIndicadas">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="#ActividadDeCatalogo" />
+    <representacionCLIPS xml:lang="es">Persona.actividadesIndicadas</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#requiereMaterial">
+    <rdfs:domain rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:range rdf:resource="#Material" />
+    <representacionCLIPS xml:lang="es">actividad.material</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#excluirEnCatalogoPara">
+    <rdfs:domain rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:range rdf:resource="#EnfermedadOCircunstancia" />
+    <representacionCLIPS xml:lang="es">actividad.evitar (criterio del prototipo)</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#paraCondicion">
+    <rdfs:domain rdf:resource="#PautaDeEjercicio" />
+    <rdfs:range rdf:resource="#EnfermedadOCircunstancia" />
+    <representacionCLIPS xml:lang="es">pauta.condicion</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#objetivoDePauta">
+    <rdfs:domain rdf:resource="#PautaDeEjercicio" />
+    <rdfs:range rdf:resource="#ObjetivoDeEjercicio" />
+    <representacionCLIPS xml:lang="es">pauta.objetivo</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#documentadaEn">
+    <rdfs:range rdf:resource="#FuenteDocumental" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#objetivoPersonal">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="#ObjetivoDeEjercicio" />
+    <representacionCLIPS xml:lang="es">objetivo(persona,tipo)</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#objetivoPrioritario">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="#ObjetivoDeEjercicio" />
+    <representacionCLIPS xml:lang="es">prioridad(persona,tipo)</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#paraPersona">
+    <rdfs:range rdf:resource="#PersonaMayor" />
+    <representacionCLIPS xml:lang="es">Identificador persona en hechos derivados.</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#actividadEvaluada">
+    <rdfs:domain rdf:resource="#SeleccionDeActividad" />
+    <rdfs:range rdf:resource="#ActividadDeCatalogo" />
+    <representacionCLIPS xml:lang="es">candidata.actividad o exclusion.actividad</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#familiaCandidata">
+    <rdfs:domain rdf:resource="#ActividadCandidata" />
+    <rdfs:range rdf:resource="#TipoDeEjercicio" />
+    <representacionCLIPS xml:lang="es">candidata.familia</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#actividad_calentamiento">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:subPropertyOf rdf:resource="#incluyeActividad" />
+    <representacionCLIPS xml:lang="es">sesion.calentamiento</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#actividad_aerobica">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:subPropertyOf rdf:resource="#incluyeActividad" />
+    <representacionCLIPS xml:lang="es">sesion.aerobica</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#actividad_complemento">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:subPropertyOf rdf:resource="#incluyeActividad" />
+    <representacionCLIPS xml:lang="es">sesion.complemento</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#actividad_cierre">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:subPropertyOf rdf:resource="#incluyeActividad" />
+    <representacionCLIPS xml:lang="es">sesion.cierre</representacionCLIPS>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="#codigoCLIPS">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">Identificador simbólico del individuo o de la persona.</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#ordenCatalogo">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">Orden estable al exportar el catálogo.</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#precisaAutonomia">
+    <rdfs:domain rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean" />
+    <representacionCLIPS xml:lang="es">actividad.precisaAutonomia</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#precisaSupervision">
+    <rdfs:domain rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean" />
+    <representacionCLIPS xml:lang="es">actividad.precisaSupervision</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#tecnica">
+    <rdfs:domain rdf:resource="#ActividadDeCatalogo" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">actividad.tecnica</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#referenciaGuia">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">actividad.fuente o pauta.fuente</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#precaucion">
+    <rdfs:domain rdf:resource="#PautaDeEjercicio" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">pauta.precaucion</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#diaSemana">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">sesion.dia</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#perfilPlanificacion">
+    <rdfs:domain rdf:resource="#ValoracionDePlanificacion" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">valoracion.perfil</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#tipoFactor">
+    <rdfs:domain rdf:resource="#FactorDePlanificacion" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">factor.tipo</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#mensajeAviso">
+    <rdfs:domain rdf:resource="#AvisoDePlanificacion" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">aviso.mensaje</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#motivoBloqueo">
+    <rdfs:domain rdf:resource="#BloqueoDePlanificacion" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">bloqueo.motivo</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#motivoExclusion">
+    <rdfs:domain rdf:resource="#ExclusionDeActividad" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <representacionCLIPS xml:lang="es">exclusion.motivo</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#minutos_inicio">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">sesion.inicio</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#minutos_principal">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">sesion.principal</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#minutos_funcional">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">sesion.funcional</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#minutos_final">
+    <rdfs:domain rdf:resource="#SesiónDeEjercicio" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer" />
+    <representacionCLIPS xml:lang="es">sesion.final</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="#objetivo_resistencia">
+    <rdf:type rdf:resource="#Resistencia" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">resistencia</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#objetivo_fuerza">
+    <rdf:type rdf:resource="#FortalecimientoMuscular" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fuerza</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#objetivo_equilibrio">
+    <rdf:type rdf:resource="#Equilibrio" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">equilibrio</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#objetivo_flexibilidad">
+    <rdf:type rdf:resource="#Flexibilidad" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">flexibilidad</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#objetivo_movilidad">
+    <rdf:type rdf:resource="#MovilidadFuncional" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">movilidad</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#objetivo_progresion-gradual">
+    <rdf:type rdf:resource="#ProgresionGradual" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">progresion-gradual</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#familia_inicio">
+    <rdf:type rdf:resource="#Calentamiento" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">inicio</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#familia_cierre">
+    <rdf:type rdf:resource="#VueltaALaCalma" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cierre</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#familia_aerobica">
+    <rdf:type rdf:resource="#EjercicioAeróbico" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">aerobica</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#familia_fuerza">
+    <rdf:type rdf:resource="#EjercicioDeFuerza" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fuerza</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#familia_equilibrio">
+    <rdf:type rdf:resource="#EjercicioDeEquilibrio" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">equilibrio</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#familia_flexibilidad">
+    <rdf:type rdf:resource="#EjercicioDeFlexibilidad" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">flexibilidad</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_cardiovascular">
+    <rdf:type rdf:resource="#ProblemaCardiovascular" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cardiovascular</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_respiratoria">
+    <rdf:type rdf:resource="#ProblemaRespiratorio" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">respiratoria</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_diabetes">
+    <rdf:type rdf:resource="#Diabetes" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">diabetes</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_obesidad">
+    <rdf:type rdf:resource="#Obesidad" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">obesidad</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_osteoporosis">
+    <rdf:type rdf:resource="#Osteoporosis" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">osteoporosis</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_colesterol">
+    <rdf:type rdf:resource="#ColesterolElevado" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">colesterol</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_musculoesqueletica">
+    <rdf:type rdf:resource="#ProblemaMusculoesquelético" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">musculoesqueletica</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_neuropatia_pies">
+    <rdf:type rdf:resource="#EnfermedadOCircunstancia" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">neuropatia_pies</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_protesis_cadera_reciente">
+    <rdf:type rdf:resource="#EnfermedadOCircunstancia" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">protesis_cadera_reciente</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_lesion_pie_diabetico">
+    <rdf:type rdf:resource="#EnfermedadOCircunstancia" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lesion_pie_diabetico</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#condicion_dolor_precordial">
+    <rdf:type rdf:resource="#EnfermedadOCircunstancia" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">dolor_precordial</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#material_silla">
+    <rdf:type rdf:resource="#Material" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">silla</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#material_banco">
+    <rdf:type rdf:resource="#Material" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">banco</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#material_pared">
+    <rdf:type rdf:resource="#Material" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pared</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#material_bicicleta_estatica">
+    <rdf:type rdf:resource="#Material" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">bicicleta_estatica</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#material_banda_elastica">
+    <rdf:type rdf:resource="#Material" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">banda_elastica</codigoCLIPS>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#guia_ayuntamiento">
+    <rdf:type rdf:resource="#FuenteDocumental" />
+    <nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ejercicio físico para todos los mayores Ay Madrid.pdf</nombre>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#guia_segg">
+    <rdf:type rdf:resource="#FuenteDocumental" />
+    <nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">GUÍA DE EJERCICIO FÍSICO PARA MAYORES Caja Madrid.pdf</nombre>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#guia_malaga">
+    <rdf:type rdf:resource="#FuenteDocumental" />
+    <nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ejercicios Enfermedad Cardiovascular HRU Malaga.pdf</nombre>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#guia_salud">
+    <rdf:type rdf:resource="#FuenteDocumental" />
+    <nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">EJERCICIO-FÍSICO-ES-SALUD.pdf</nombre>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#guia_riesgo">
+    <rdf:type rdf:resource="#FuenteDocumental" />
+    <nombre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guia Ejercicio Fisico Riesgo Cardiovascular.pdf</nombre>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#movilidad_hombros">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">movilidad_hombros</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_inicio" />
+    <persigueObjetivo rdf:resource="#objetivo_movilidad" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Movilidad suave de hombros, progresiva, con descansos y sin forzar.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HRU Malaga PDF 9-11</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_malaga" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#estirar_munecas">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">estirar_munecas</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_cierre" />
+    <persigueObjetivo rdf:resource="#objetivo_flexibilidad" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_segg" />
+    <documentadaEn rdf:resource="#guia_malaga" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#paseo">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">paseo</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_aerobica" />
+    <persigueObjetivo rdf:resource="#objetivo_resistencia" />
+    <excluirEnCatalogoPara rdf:resource="#condicion_neuropatia_pies" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Caminar en llano a un ritmo tolerado.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_segg" />
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#paseo_asistido">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">paseo_asistido</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_aerobica" />
+    <persigueObjetivo rdf:resource="#objetivo_resistencia" />
+    <excluirEnCatalogoPara rdf:resource="#condicion_neuropatia_pies" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Paseos cortos en llano con la ayuda necesaria y descansos.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_ayuntamiento" />
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#bici_estatica">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">bici_estatica</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_aerobica" />
+    <persigueObjetivo rdf:resource="#objetivo_resistencia" />
+    <requiereMaterial rdf:resource="#material_bicicleta_estatica" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pedaleo en bicicleta estatica segun tolerancia.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_malaga" />
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#levantarse_silla">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">levantarse_silla</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_fuerza" />
+    <persigueObjetivo rdf:resource="#objetivo_fuerza" />
+    <requiereMaterial rdf:resource="#material_silla" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sentarse y levantarse de una silla estable, usando los brazos si precisa.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayuntamiento Madrid PDF 31, 49</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_ayuntamiento" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#equilibrio_apoyo">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">equilibrio_apoyo</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_equilibrio" />
+    <persigueObjetivo rdf:resource="#objetivo_equilibrio" />
+    <requiereMaterial rdf:resource="#material_silla" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Alternar el apoyo sobre cada pie con el respaldo de una silla estable.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayuntamiento Madrid PDF 34</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_ayuntamiento" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#estirar_muslo">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">estirar_muslo</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_flexibilidad" />
+    <persigueObjetivo rdf:resource="#objetivo_flexibilidad" />
+    <requiereMaterial rdf:resource="#material_banco" />
+    <excluirEnCatalogoPara rdf:resource="#condicion_protesis_cadera_reciente" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Estirar la parte posterior del muslo sentado en el banco, alternando piernas.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEGG/Caja Madrid PDF 23</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_segg" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#estirar_pantorrillas">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">estirar_pantorrillas</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_flexibilidad" />
+    <persigueObjetivo rdf:resource="#objetivo_flexibilidad" />
+    <requiereMaterial rdf:resource="#material_pared" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Estirar las pantorrillas alternando piernas con las manos en la pared.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEGG/Caja Madrid PDF 24</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_segg" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_cardiovascular">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_cardiovascular" />
+    <objetivoDePauta rdf:resource="#objetivo_resistencia" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Respetar el esfuerzo y la frecuencia indicados; suspender ante dolor precordial.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HRU Malaga PDF 7-8</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_malaga" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_diabetes">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_diabetes" />
+    <objetivoDePauta rdf:resource="#objetivo_resistencia" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Seguir el plan personal de control de glucemia y cuidado de los pies.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Guia Riesgo Cardiovascular PDF 48-53</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_riesgo" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_neuropatia_pies">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_neuropatia_pies" />
+    <objetivoDePauta rdf:resource="#objetivo_resistencia" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Neuropatia con perdida de sensibilidad declarada: se prioriza el pedaleo para reducir traumatismos en los pies.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ejercicio fisico es salud PDF 53, 56</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_osteoporosis">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_osteoporosis" />
+    <objetivoDePauta rdf:resource="#objetivo_fuerza" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Evitar impacto excesivo y cuidar la postura durante el fortalecimiento.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ejercicio fisico es salud PDF 68</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_protesis_cadera_reciente">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_protesis_cadera_reciente" />
+    <objetivoDePauta rdf:resource="#objetivo_flexibilidad" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Se omite el estiramiento posterior del muslo en banco en esta fase.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEGG/Caja Madrid PDF 23</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_segg" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_colesterol">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_colesterol" />
+    <objetivoDePauta rdf:resource="#objetivo_resistencia" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Escoger actividad aerobica compatible con la pauta individual.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEGG/Caja Madrid PDF 10</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_segg" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_obesidad">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_obesidad" />
+    <objetivoDePauta rdf:resource="#objetivo_resistencia" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adaptar el ejercicio aerobico a la capacidad actual.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ejercicio fisico es salud cap. 5</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_respiratoria">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_respiratoria" />
+    <objetivoDePauta rdf:resource="#objetivo_resistencia" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aclarar tipo de afeccion y esfuerzo indicado; la guia describe EPOC.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ejercicio fisico es salud cap. 7</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#pauta_musculoesqueletica">
+    <rdf:type rdf:resource="#PautaDeEjercicio" />
+    <paraCondicion rdf:resource="#condicion_musculoesqueletica" />
+    <objetivoDePauta rdf:resource="#objetivo_movilidad" />
+    <precaucion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Elegir solo movimientos indicados para la articulacion afectada.</precaucion>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ayuntamiento Madrid PDF 49; Ejercicio fisico es salud cap. 11</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_ayuntamiento" />
+    <documentadaEn rdf:resource="#guia_salud" />
+  </owl:NamedIndividual>
+</rdf:RDF>

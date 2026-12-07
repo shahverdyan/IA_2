@@ -69,6 +69,12 @@
 
 (deftemplate candidata (slot persona) (slot actividad) (slot familia))
 
+; Corresponde a ProgramaDeEjercicio. Cada dia enlaza con sesion(persona, dia).
+(deftemplate programa
+  (slot persona)
+  (slot diasPorSemana (type INTEGER) (range 3 7))
+  (multislot dias (type INTEGER) (range 1 7)))
+
 (deftemplate sesion
   (slot persona)
   (slot dia)
@@ -87,9 +93,11 @@
 ; -----------------------------------------------------------------------------
 
 ; Las paginas son las del visor PDF (empezando por 1).
+; Editar el catalogo en Protege y ejecutar sincronizar_catalogo.py.
+; INICIO del catalogo generado desde OWL
 (deffacts conocimiento
 
-  ; Inicio y vuelta a la calma.
+  ; Actividades
   (actividad (id movilidad_hombros) (familia inicio) (objetivo movilidad)
     (tecnica "Movilidad suave de hombros, progresiva, con descansos y sin forzar.")
     (fuente "HRU Malaga PDF 9-11"))
@@ -98,14 +106,15 @@
     (tecnica "Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque.")
     (fuente "SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7"))
 
-  ; Resistencia aerobica.
   (actividad (id paseo) (familia aerobica) (objetivo resistencia)
-    (precisaAutonomia si) (evitar neuropatia_pies)
+    (precisaAutonomia si)
+    (evitar neuropatia_pies)
     (tecnica "Caminar en llano a un ritmo tolerado.")
     (fuente "SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56"))
 
   (actividad (id paseo_asistido) (familia aerobica) (objetivo resistencia)
-    (precisaSupervision si) (evitar neuropatia_pies)
+    (precisaSupervision si)
+    (evitar neuropatia_pies)
     (tecnica "Paseos cortos en llano con la ayuda necesaria y descansos.")
     (fuente "Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56"))
 
@@ -114,7 +123,6 @@
     (tecnica "Pedaleo en bicicleta estatica segun tolerancia.")
     (fuente "HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56"))
 
-  ; Fuerza, equilibrio y flexibilidad.
   (actividad (id levantarse_silla) (familia fuerza) (objetivo fuerza)
     (material silla)
     (tecnica "Sentarse y levantarse de una silla estable, usando los brazos si precisa.")
@@ -126,7 +134,8 @@
     (fuente "Ayuntamiento Madrid PDF 34"))
 
   (actividad (id estirar_muslo) (familia flexibilidad) (objetivo flexibilidad)
-    (material banco) (evitar protesis_cadera_reciente)
+    (material banco)
+    (evitar protesis_cadera_reciente)
     (tecnica "Estirar la parte posterior del muslo sentado en el banco, alternando piernas.")
     (fuente "SEGG/Caja Madrid PDF 23"))
 
@@ -135,7 +144,7 @@
     (tecnica "Estirar las pantorrillas alternando piernas con las manos en la pared.")
     (fuente "SEGG/Caja Madrid PDF 24"))
 
-  ; Objetivos y precauciones por condicion declarada.
+  ; Pautas por condicion declarada
   (pauta (condicion cardiovascular) (objetivo resistencia)
     (precaucion "Respetar el esfuerzo y la frecuencia indicados; suspender ante dolor precordial.")
     (fuente "HRU Malaga PDF 7-8"))
@@ -171,6 +180,8 @@
   (pauta (condicion musculoesqueletica) (objetivo movilidad)
     (precaucion "Elegir solo movimientos indicados para la articulacion afectada.")
     (fuente "Ayuntamiento Madrid PDF 49; Ejercicio fisico es salud cap. 11")))
+
+; FIN del catalogo generado desde OWL
 
 ; -----------------------------------------------------------------------------
 ; 3. Comprobacion de datos y disponibilidad
@@ -458,6 +469,17 @@
 ; -----------------------------------------------------------------------------
 ; 7. Valoracion final y resumen por persona
 ; -----------------------------------------------------------------------------
+
+; La regla construir-semana ya ha creado todas las sesiones de la persona.
+(defrule reunir-programa
+  (declare (salience -25))
+  (sesion (persona ?p))
+  (not (programa (persona ?p)))
+  =>
+  (bind ?dias (create$))
+  (do-for-all-facts ((?s sesion)) (eq ?s:persona ?p)
+    (bind ?dias (create$ ?dias ?s:dia)))
+  (assert (programa (persona ?p) (diasPorSemana (length$ ?dias)) (dias ?dias))))
 
 (defrule clasificar
   (declare (salience -30))

@@ -335,9 +335,20 @@
   (bind ?ok TRUE)
   (do-for-all-facts ((?e esperado)) TRUE
     (bind ?num (length$ (find-all-facts ((?s sesion)) (eq ?s:persona ?e:persona))))
+    (bind ?programas (find-all-facts ((?p programa)) (eq ?p:persona ?e:persona)))
+    (if (neq (length$ ?programas) (if (= ?e:numero 0) then 0 else 1))
+      then (printout t "FALLO de programa: " ?e:persona crlf) (bind ?ok FALSE))
     (if (or (neq ?num ?e:numero)
             (neq (= ?num 0) (any-factp ((?b bloqueo)) (eq ?b:persona ?e:persona))))
       then (printout t "FALLO: " ?e:persona " sesiones=" ?num crlf) (bind ?ok FALSE)))
+  (do-for-all-facts ((?pr programa)) TRUE
+    (bind ?sesiones (find-all-facts ((?s sesion)) (eq ?s:persona ?pr:persona)))
+    (if (or (neq ?pr:diasPorSemana (length$ ?sesiones))
+            (neq ?pr:diasPorSemana (length$ ?pr:dias)))
+      then (printout t "FALLO de frecuencia: " ?pr:persona crlf) (bind ?ok FALSE))
+    (foreach ?s ?sesiones
+      (if (not (member$ (fact-slot-value ?s dia) ?pr:dias))
+        then (printout t "FALLO de enlace a sesion: " ?pr:persona crlf) (bind ?ok FALSE))))
   (do-for-all-facts ((?s sesion) (?p Persona)) (eq ?s:persona ?p:id)
     (if (or (< ?s:total 30) (> ?s:total (min 90 ?p:minutosDisponibles ?p:minutosTolerados))
             (neq ?s:total (+ ?s:inicio ?s:principal ?s:funcional ?s:final)))
