@@ -767,4 +767,81 @@
     <documentadaEn rdf:resource="#guia_ayuntamiento" />
     <documentadaEn rdf:resource="#guia_salud" />
   </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#movilidad_cuello">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">movilidad_cuello</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_inicio" />
+    <persigueObjetivo rdf:resource="#objetivo_movilidad" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HRU Malaga PDF 10</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_malaga" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#cierre_tobillos">
+    <rdf:type rdf:resource="#ActividadDeCatalogo" />
+    <codigoCLIPS rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cierre_tobillos</codigoCLIPS>
+    <esDeTipo rdf:resource="#familia_cierre" />
+    <persigueObjetivo rdf:resource="#objetivo_flexibilidad" />
+    <requiereMaterial rdf:resource="#material_silla" />
+    <precisaAutonomia rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaAutonomia>
+    <precisaSupervision rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</precisaSupervision>
+    <tecnica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar.</tecnica>
+    <ordenCatalogo rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</ordenCatalogo>
+    <referenciaGuia rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7</referenciaGuia>
+    <documentadaEn rdf:resource="#guia_segg" />
+    <documentadaEn rdf:resource="#guia_malaga" />
+  </owl:NamedIndividual>
+  <owl:DatatypeProperty rdf:about="#experienciaPrograma">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <rdfs:comment xml:lang="es">Respuesta sobre si la persona inicia, domina el programa inicial o ha alcanzado su objetivo actual. Una ficha anterior puede omitirla.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">Persona.experienciaPrograma</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#alcancePauta">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <rdfs:comment xml:lang="es">Distingue una indicación individual de una autorización expresa para seleccionar entre actividades generales del catálogo.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">Persona.alcancePauta</representacionCLIPS>
+  </owl:DatatypeProperty>
+  <rdf:Description rdf:about="#NivelInicial">
+    <rdfs:comment xml:lang="es">Inicio o retorno a la actividad, con volumen habitual bajo o experiencia inicial declarada.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">PerfilDeEjercicio.nivel = inicial</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#NivelDeMejora">
+    <rdfs:comment xml:lang="es">La persona activa declara que ha superado el programa inicial.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">PerfilDeEjercicio.nivel = mejora</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#NivelDeMantenimiento">
+    <rdfs:comment xml:lang="es">La persona activa declara haber alcanzado su objetivo actual.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">PerfilDeEjercicio.nivel = mantenimiento</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#NivelDeFormaFísica">
+    <rdfs:comment xml:lang="es">El nivel describe la práctica habitual. La necesidad de adaptación se valora aparte.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">PerfilDeEjercicio.nivel</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#tieneNivelDeForma">
+    <rdfs:comment xml:lang="es">El motor infiere el nivel antes de planificar la semana.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">PerfilDeEjercicio.persona y nivel</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#nivelEsfuerzo">
+    <rdfs:comment xml:lang="es">Objetivo cualitativo del bloque central, limitado por las restricciones individuales.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">sesion.esfuerzo</representacionCLIPS>
+  </rdf:Description>
+  <rdf:Description rdf:about="#ValoracionDePlanificacion">
+    <rdfs:comment xml:lang="es">Indica si hacen falta adaptaciones clínicas o funcionales. Los bloqueos se registran por separado.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">PerfilDeEjercicio.adaptacion</representacionCLIPS>
+  </rdf:Description>
+  <owl:Class rdf:about="#NivelHabitual">
+    <rdfs:subClassOf rdf:resource="#NivelDeFormaFísica" />
+    <rdfs:comment xml:lang="es">Hay actividad habitual y falta información para distinguir mejora y mantenimiento.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">PerfilDeEjercicio.nivel = habitual</representacionCLIPS>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="#esfuerzoIndicado">
+    <rdfs:domain rdf:resource="#PersonaMayor" />
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+    <rdfs:comment xml:lang="es">Techo cualitativo comunicado en la pauta. Ausente si no consta.</rdfs:comment>
+    <representacionCLIPS xml:lang="es">Persona.esfuerzoIndicado</representacionCLIPS>
+  </owl:DatatypeProperty>
 </rdf:RDF>

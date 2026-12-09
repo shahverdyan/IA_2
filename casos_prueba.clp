@@ -1,6 +1,6 @@
 ; Entradas sinteticas para el prototipo. Sesion limpia: cargar main y este fichero.
 ; (reset) (run) (verificar-casos). Los valores -1 representan datos desconocidos.
-(deftemplate esperado (slot persona) (slot numero))
+(deftemplate MAIN::esperado (slot persona) (slot numero))
 (deffacts casos-prueba
   (Persona (id caso-sedentarismo)
     (edad 69)
@@ -209,9 +209,9 @@
     (diasDisponibles 5)
     (minutosDisponibles 60)
     (minutosTolerados 40)
-    (tieneCondicion diabetes neuropatia_pies)
-    (disponeMaterial silla banda_elastica)
-    (actividadesIndicadas movilidad_hombros paseo levantarse_silla equilibrio_apoyo estirar_munecas))
+    (tieneCondicion diabetes neuropatia_pies colesterol)
+    (disponeMaterial silla)
+    (actividadesIndicadas movilidad_hombros paseo levantarse_silla equilibrio_apoyo estirar_munecas bici_estatica))
   (esperado (persona neuropatia-sin-bicicleta) (numero 0))
 
   (Persona (id protesis-con-alternativa)

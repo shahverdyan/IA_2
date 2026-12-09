@@ -93,7 +93,12 @@ def catalogo(grafo):
                 raise ValueError(f"Código duplicado en {clase}: {valor}")
             usados.add(valor)
 
-    grupos = []
+    def vocabulario(clase):
+        return " ".join(sorted(codigo(grafo, sujeto, clase)
+                               for sujeto in set(grafo.subjects(tipos, clase))))
+
+    grupos = [f"  (vocabulario (materiales {vocabulario(SBC.Material)})"
+              f" (condiciones {vocabulario(SBC.EnfermedadOCircunstancia)}))"]
     for clase, titulo, convertir in (
         (SBC.ActividadDeCatalogo, "Actividades", actividad),
         (SBC.PautaDeEjercicio, "Pautas por condicion declarada", pauta),

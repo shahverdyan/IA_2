@@ -1,67 +1,97 @@
 # Práctica de SBC · Ejercicio físico para mayores
 
-El prototipo recibe una ficha de una persona de 65 años o más y produce una semana de ejercicio o explica qué impide planificarla. La entrada actual son hechos `Persona` escritos en CLIPS. Los casos son ficticios.
+El sistema genera una semana de ejercicio para una persona de 65 años o más, o explica qué datos o restricciones impiden planificarla. El catálogo y las pautas proceden de las cinco guías de la práctica. Las fichas y los planes son ejemplos docentes.
 
-## Ejecutar en Windows
+## Ejecutar en CLIPS 6.4.2
 
-Abre CLIPS 6.4.2 (CLIPSIDE o CLIPSDOS). En el indicador `CLIPS>` escribe estas expresiones por orden. Cambia la ruta si mueves la carpeta.
+Inicia CLIPSDOS o CLIPSIDE en la carpeta del proyecto. Si lo abres desde otra ubicación, usa `(chdir "ruta/a/IA_2")`.
+
+**Para probarlo como usuario**, escribe:
 
 ```clips
 (clear)
-(chdir "C:/Users/alexs/Desktop/ia2 def/IA_2")
+(load "main.clp")
+(reset)
+(entrevista)
+(run)
+```
+
+La entrevista acepta números de menú, admite varias opciones donde se indica y se puede abandonar escribiendo `cancelar`. Muestra el identificador de la ficha. Puedes repetir `(entrevista)` y `(run)` con otra persona. También puedes introducir directamente un hecho `Persona` con `assert`. Usa un identificador distinto por ficha y empieza con `reset` antes de modificar respuestas de una valoración previa.
+
+**Para ejecutar los 20 casos de regresión y los 21 de validación**, carga ambos ficheros antes de `reset`:
+
+```clips
+(clear)
 (load "main.clp")
 (load "casos_prueba.clp")
+(load "casos_validacion.clp")
 (reset)
 (run)
 (verificar-casos)
+(verificar-validacion)
 ```
 
-Ambas cargas y la verificación deben devolver `TRUE`. `reset` introduce el catálogo y las fichas de prueba en la memoria. `run` dispara las reglas y muestra un resumen por persona. Para inspeccionar un caso, por ejemplo el que cambia de paseo a bicicleta, escribe:
+Ambas verificaciones deben devolver `TRUE`. La [salida original de los 21 casos adicionales](docs/salida_validacion.txt) se obtuvo cargando únicamente `main.clp` y `casos_validacion.clp`, con `reset`, `run` y `(printout t "Validacion: " (verificar-validacion) crlf)`. Los otros ficheros CLIPS de la raíz, como `Persona.clp` y `ActividadProgramada.clp`, son borradores históricos. La entrada ejecutable es `main.clp`.
+
+## Cómo se construye la semana
+
+| Módulo | Entrada y decisión | Resultado |
+|---|---|---|
+| ENTRADA | Pregunta por capacidad funcional, hábitos, experiencia, disponibilidad, material, condiciones y pauta. | Un hecho `Persona`, compartido con el modo por fichero. |
+| VALORACION | Valida la ficha, deriva factores y objetivos y distingue el nivel de forma de la necesidad de adaptación. | Un objeto COOL `PerfilDeEjercicio` por ficha evaluable, con nivel, adaptación y esfuerzo. Puede emitir avisos o bloqueos. |
+| SELECCION | Contrasta cada actividad con las condiciones, la autonomía, la supervisión, el material y las indicaciones declaradas. | Hechos `exclusion` con motivo y `candidata` con familia. |
+| PLANIFICACION | Combina candidatas de las cuatro fases. Decide frecuencia, minutos y esfuerzo. Elige una combinación por día teniendo en cuenta las sesiones anteriores. | Hechos `sesion` y un `programa` que enlaza sus días, o un motivo de bloqueo. |
+| SALIDA | Reúne las conclusiones de las fases anteriores. | Resumen por persona con nivel, esfuerzo, prioridades, exclusiones y la técnica y fuente de cada ejercicio. |
+
+`MAIN` comparte plantillas y ordena las fases con `focus`. Dentro del planificador, reglas distintas generan combinaciones, evalúan viabilidad, construyen cada sesión y reúnen la semana. Los objetos de perfil pueden inspeccionarse con `(instances)`. Por ejemplo, después de cargar los juegos de prueba:
 
 ```clips
 (find-all-facts ((?e exclusion)) (eq ?e:persona alternativa-bicicleta))
-(find-all-facts ((?s sesion)) (eq ?s:persona alternativa-bicicleta))
+(find-all-facts ((?s sesion)) (eq ?s:persona inicio-85))
+(find-all-facts ((?p programa)) (eq ?p:persona siete-dias))
 ```
 
-Para probar una sola persona, empieza con `(clear)`, carga únicamente `main.clp` y ejecuta `(reset)`. Copia una ficha de los casos dentro de `(assert ...)`, adapta los datos y ejecuta `(run)`. Usa un identificador distinto para cada persona. Empieza una nueva valoración con `(reset)` si vas a cambiar sus respuestas.
+### Datos que cambian el resultado
 
-## Interpretar los datos y la salida
+- **Forma y adaptación.** Con cero días activos o un reinicio declarado se asigna `inicial`. Con actividad actual, superar el programa inicial da `mejora` y haber alcanzado el objetivo da `mantenimiento`. En fichas antiguas sin experiencia declarada se infiere `inicial` si la frecuencia es inferior a tres días y la duración inferior a treinta minutos, y `habitual` en los demás casos activos. Una fase superada con cero actividad actual requiere aclaración. La adaptación puede ser ordinaria, clínica o supervisada. La supervisión requerida se comprueba por separado también cuando hay enfermedades.
+- **Edad, caídas y objetivos.** Las caídas dan prioridad al equilibrio y requieren una alternativa compatible para ese objetivo. A partir de 80 años, si además hay sedentarismo o movilidad limitada, se favorece el equilibrio entre las opciones compatibles. El corte en 80 es una decisión didáctica. Las guías de Madrid (págs. PDF 34, 41–44) distinguen capacidad y fragilidad. Una mayor edad por sí sola puede dar el mismo plan. En mejora sin adaptación se favorece el fortalecimiento. Los ejercicios elegidos también aparecen entre los objetivos de la salida.
+- **Esfuerzo.** El inicio y la supervisión orientan a esfuerzo suave. En mejora o práctica habitual se propone un ritmo que permita hablar y en mantenimiento se conserva el esfuerzo ya tolerado. Cuando hay condiciones, la pauta individual prevalece. Si consta un techo cualitativo se aplica el más conservador entre él y el esfuerzo del perfil. Si falta ese dato en una ficha clínica, la salida remite al esfuerzo prescrito. Madrid (32), HRU Málaga (7) y la guía de riesgo cardiovascular (34–36) fundamentan la distinción de nivel, esfuerzo y fases. El programa usa una escala cualitativa.
+- **Autorización y condiciones.** Una indicación negativa bloquea. Con patologías declaradas o dependencia se exige autorización positiva. La selección es individual salvo si el único diagnóstico declarado es colesterol, la persona no es dependiente y la pauta permite **expresamente** actividad general (`alcancePauta catalogo_general`). Esta excepción de alcance es una decisión del prototipo. Cualquier lista explícita sigue siendo vinculante en todas las fases. Se conservan los vetos por lesión del pie diabético, dolor precordial, material o condición sin pauta. El prototipo excluye paseos con pérdida declarada de sensibilidad en los pies y mantiene el veto conservador al estiramiento en banco con prótesis de cadera reciente. La SEGG (23) contempla una autorización específica para ese ejercicio que aquí no se representa.
+- **Frecuencia y tiempo.** Se distribuyen entre tres y siete sesiones según el hábito y la agenda. El nivel inicial comienza con tres sesiones. Se reservan diez minutos de inicio, cinco de complemento y diez de cierre, incluidas pausas y transiciones. El bloque aeróbico parte del volumen habitual repartido entre las sesiones, con suelo de cinco minutos, techo de quince en nivel inicial y treinta en los demás, limitado además por disponibilidad y tolerancia. Las sesiones resultan de 30 a 55 minutos. Esta distribución es didáctica. Si queda únicamente fuerza como complemento se programan tres días espaciados. Una ficha con menos de tres días o treinta minutos disponibles o tolerados queda pendiente.
+- **Variedad.** Una combinación contiene inicio, aeróbica, complemento y cierre. Se necesitan al menos dos combinaciones compatibles. Al escoger una se evita repetir la sesión anterior si existe una alternativa admisible, se favorecen combinaciones poco usadas y se ponderan el objetivo prioritario y la rotación de ejercicios. Se comprueba el descanso entre días de fuerza, incluido el límite entre semanas. Cuando solo caben dos combinaciones en tres días es posible repetir la primera después de alternar. Un bloqueo indica la fase ausente o la falta de variedad.
 
-- Los días y minutos habituales describen la actividad que ya hace la persona. Los minutos habituales son por día activo. Los días y minutos disponibles son límites de agenda. Los minutos tolerados son un límite distinto, relativo a toda la sesión con descansos. Para perfiles con indicación profesional, introduce los límites que realmente permite esa pauta.
-- `(tieneCondicion)` y `(disponeMaterial)` significan que explícitamente se declara ninguno. Una respuesta omitida queda pendiente. `neuropatia_pies` describe pérdida de sensibilidad declarada en los pies. `protesis_cadera_reciente` se refiere a la fase inicial descrita por la guía de la SEGG.
-- Si existen condiciones declaradas o dependencia, el prototipo requiere autorización y los identificadores de las actividades admitidas para esa persona, incluidas las fases inicial y final. Se pueden consultar con `(find-all-facts ((?a actividad)) TRUE)` después del reset. Una condición desconocida, una indicación negativa o un veto aplicable pueden bloquear el plan aunque se hayan indicado actividades.
-- Las reglas primero registran factores y motivos de bloqueo, luego relacionan condiciones con objetivos, excluyen actividades y forman el conjunto compatible. El generador usa ese conjunto en todas las fases. La selección rota alternativas y prioriza los objetivos declarados en las pautas. Si el catálogo compatible es insuficiente, el sistema explica la abstención.
-- El horario es una decisión didáctica. Distribuye entre tres y siete sesiones según frecuencia habitual y disponibilidad. Reserva diez minutos de inicio, cinco para trabajo complementario con pausas y diez para vuelta a la calma con recuperación. La parte aeróbica va de cinco a treinta minutos, limitada por el volumen semanal habitual repartido entre las sesiones y por ambos límites de tiempo. El resultado actual son sesiones de 30 a 55 minutos dentro del intervalo de la práctica. La duración del bloque incluye pausas y transiciones. La fuente clínica no prescribe esta distribución exacta ni el incremento diario automático.
-- Cada actividad y pauta incluye una fuente. Las páginas citadas corresponden al contador del PDF. El catálogo es una selección de ejemplos. Para neuropatía con pérdida de sensibilidad se prioriza el ciclismo y se omiten los paseos del catálogo como decisión conservadora. La guía no prohíbe universalmente caminar. Para prótesis reciente se omite el estiramiento posterior del muslo en banco, incluso cuando consta una autorización general.
+### Qué demuestran los casos adicionales
 
-## CLIPS y Protégé
-
-`main.clp` reúne las plantillas, el catálogo y las reglas del prototipo. `casos_prueba.clp` contiene las entradas y la verificación. Los demás `.clp` son borradores en lenguaje CLIPS con plantillas, clases o ejemplos estáticos. Algunos están vacíos y otros definen variantes incompatibles de las plantillas.
-
-Abre [OntologiaEjercicioMayores.owl](OntologiaEjercicioMayores.owl) mediante **File → Open** en Protégé. Conserva la jerarquía y los identificadores de la versión de `origin/master`. En **Entities → Classes** puedes recorrer el modelo. En **Individuals** busca `bici_estatica`: verás el tipo de ejercicio, el objetivo, el material, la técnica y la referencia que usa CLIPS.
-
-| En la ontología | En CLIPS |
+| Comparación | Resultado esperado |
 |---|---|
-| `PersonaMayor` y su `PerfilDeSalud` | La ficha `Persona` reúne las respuestas. `codigoCLIPS` identifica a la persona, `edadAnios` corresponde a `edad` y el recorrido `tienePerfilDeSalud → presentaCondicion` se guarda en `tieneCondicion`. Los materiales y las actividades indicadas se guardan por código. |
-| `ActividadDeCatalogo`, `Material`, `TipoDeEjercicio`, `ObjetivoDeEjercicio` | Cada ejercicio exporta un hecho `actividad`. Por ejemplo, `bici_estatica` persigue el objetivo `resistencia` y requiere el material `bicicleta_estatica`. |
-| `PautaDeEjercicio` | Cada pauta exporta un hecho `pauta` con condición, objetivo, precaución y fuente. Las exclusiones propias del catálogo usan `excluirEnCatalogoPara`. |
-| `objetivoPersonal`, `objetivoPrioritario`, valoración, factores, avisos y bloqueos | Son conclusiones por persona. Las reglas crean los hechos `objetivo`, `prioridad`, `valoracion`, `factor`, `aviso` y `bloqueo` durante la ejecución. |
-| `ActividadCandidata` y `ExclusionDeActividad` | `candidata` y `exclusion` vinculan a la persona con la actividad evaluada. Una exclusión conserva su motivo. |
-| `Persona → recibePrograma → ProgramaDeEjercicio → incluyeSesion → SesiónDeEjercicio` | CLIPS genera un hecho `programa` por persona con plan. Cada día de `programa.dias` identifica la sesión con el mismo par `(persona, dia)`. `diasPorSemana` cuenta las sesiones. |
-| `SesiónDeEjercicio → incluyeActividad` | Las cuatro subpropiedades de `incluyeActividad` indican qué actividad ocupa cada bloque. En `sesion` son `calentamiento`, `aerobica`, `complemento` y `cierre`. Sus tiempos respectivos son `inicio`, `principal`, `funcional` y `final`. |
+| `inicio-65` / `inicio-85` | Cambia solo la edad. Con sedentarismo y silla disponible, la prioridad de equilibrio cambia el complemento del primer día. |
+| `activo-65` / `activo-85` | Con actividad regular y sin los factores anteriores, coinciden días, ejercicios, esfuerzo y duración. |
+| `fase-reinicio` / `fase-mejora` / `fase-mantenimiento` | Con el mismo hábito, la experiencia declarada cambia el nivel y la pauta. El reinicio limita frecuencia y duración. |
+| `activo-65` / `techo-suave` | Un techo de esfuerzo explícito limita la intensidad con idéntico hábito. |
+| `fuerza-dos-aerobicas` / `fuerza-una-aerobica` | Se mantiene la misma lista de actividades indicadas. Disponer de bicicleta permite alternarla con el paseo y programar tres días de fuerza espaciados. |
+| `colesterol-general` / `colesterol-individual` | Con la misma autorización positiva, el alcance general expreso permite escoger del catálogo. La pauta individual sin lista queda pendiente. |
+| `caidas-sin-equilibrio`, `pauta-negativa`, `condicion-adicional` | Se explica respectivamente la falta de equilibrio compatible, la negativa profesional y la necesidad de pauta individual al concurrir otra condición. |
 
-La anotación `representacionCLIPS` permite consultar estas correspondencias en Protégé. Las fichas de prueba y las sesiones concretas viven en la memoria de CLIPS. Por ejemplo, después de ejecutar los casos, puedes seguir un programa hasta sus sesiones con estas dos consultas:
+Los seis últimos casos se reservaron hasta cerrar las reglas del motor. Comprueban una semana de seis días, dos fichas que solo difieren en tolerar 30 o 29 minutos, una suspensión por dolor precordial a pesar del permiso, una persona en mantenimiento que necesita paseo asistido y una pauta respiratoria individual con techo suave y bicicleta. Sus entradas, expectativas y salidas se incluyen junto a los 15 contrastes anteriores.
 
-```clips
-(find-all-facts ((?p programa)) (eq ?p:persona alternativa-bicicleta))
-(find-all-facts ((?s sesion)) (eq ?s:persona alternativa-bicicleta))
-```
+## Ontología y catálogo
 
-La ontología conserva conceptos del diseño inicial, como la escala de Borg y los niveles de mejora y mantenimiento, para los que aún no hay reglas. Los valores desconocidos y el centinela `-1` pertenecen al formulario CLIPS. En OWL, una propiedad ausente deja el valor abierto.
+La [ontología RDF/XML](OntologiaEjercicioMayores.owl) se abre en Protégé. La [jerarquía de clases](docs/jerarquia.md) muestra las subclases nominales. En Individuals, `bici_estatica` enlaza familia, objetivo, material, técnica y fuente. El OWL contiene once actividades y nueve pautas. El calentamiento de cuello procede de HRU Málaga (pág. PDF 10) y el cierre de tobillos con silla de la SEGG (24). La revisión previa al cambio de rama documenta el catálogo anterior de nueve actividades.
 
-### Actualizar el catálogo después de editarlo en Protégé
+| En el OWL | En CLIPS |
+|---|---|
+| PersonaMayor, PerfilDeSalud y presentaCondicion | Ficha Persona. Los símbolos de material, condiciones y actividades son los códigos de los individuos. Las respuestas omitidas y las listas explícitamente vacías tienen significados distintos para material y condiciones. |
+| tieneNivelDeForma, NivelInicial, NivelDeMejora, NivelDeMantenimiento y NivelHabitual | PerfilDeEjercicio.nivel. La experiencia declarada y el volumen habitual permiten inferir el nivel antes de planificar. |
+| esfuerzoIndicado y nivelEsfuerzo | Persona.esfuerzoIndicado es un dato de entrada. PerfilDeEjercicio.esfuerzo y sesion.esfuerzo son conclusiones. |
+| ActividadDeCatalogo, PautaDeEjercicio, Material, TipoDeEjercicio y ObjetivoDeEjercicio | Hechos actividad y pauta, y vocabulario de la entrevista. excluirEnCatalogoPara identifica las exclusiones propias del prototipo. |
+| ActividadCandidata, ExclusionDeActividad, objetivos y valoración | Hechos candidata, exclusion, objetivo, prioridad y valoracion. Los factores, avisos y bloqueos conservan las conclusiones intermedias. |
+| Persona → recibePrograma → ProgramaDeEjercicio → incluyeSesion → SesiónDeEjercicio | programa.persona y programa.dias enlazan las sesiones por el par (persona, día). Las subpropiedades de incluyeActividad identifican los ejercicios de las cuatro fases. |
 
-El OWL es la fuente de las actividades y pautas. El bloque generado está incluido en `main.clp` para poder ejecutar la práctica directamente en CLIPS. Para actualizarlo, guarda la ontología en formato **RDF/XML**, ejecuta estos comandos desde la carpeta del proyecto y vuelve a cargar los archivos en CLIPS:
+Las anotaciones `representacionCLIPS` describen correspondencias consultables en Protégé. Los datos ausentes en OWL quedan abiertos. Los centinelas del formulario, los objetos inferidos para las fichas y las sesiones concretas viven en CLIPS.
+
+### Sincronizar cambios de Protégé
+
+Guarda el OWL como RDF/XML y ejecuta desde la carpeta del proyecto:
 
 ```powershell
 python -m pip install "rdflib>=7,<8"
@@ -69,4 +99,4 @@ python sincronizar_catalogo.py
 python sincronizar_catalogo.py --comprobar
 ```
 
-Solo la sincronización necesita Python y RDFLib. Para añadir un ejercicio en Protégé, toma una actividad existente como ejemplo. Dale un `codigoCLIPS` único, un `ordenCatalogo` entero distinto dentro de las actividades, un tipo y un objetivo del vocabulario, los indicadores de autonomía y supervisión, una técnica y una referencia. Añade los materiales, exclusiones y enlaces documentales que correspondan. Para una pauta, sigue el ejemplo de `pauta_diabetes`. El comando `--comprobar` detecta diferencias sin escribir. Los cambios en plantillas, relaciones nuevas o reglas de razonamiento requieren actualizar su correspondencia en código.
+El sincronizador valida códigos, tipos, propiedades obligatorias y orden del catálogo. Genera en `main.clp` las actividades, las pautas y los vocabularios de material y condiciones que muestra la entrevista. `--comprobar` comprueba la coincidencia sin escribir. Para añadir un ejercicio, toma un individuo existente como ejemplo y asigna código y orden únicos, familia, objetivo, indicadores de autonomía y supervisión, técnica y fuente. Los cambios de lógica o de esquema requieren modificar las reglas o plantillas correspondientes. Para ejecutar el SBC basta CLIPS.

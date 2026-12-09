@@ -1,0 +1,686 @@
++%#%%%%%%%%%%%%%%%%$+++++***********!******!************!**!!*****!!*!!!!!
+%$!!!
+
+Persona: suspension-con-permiso | Perfil: pendiente
+Factores: dolor_precordial
+Objetivos: resistencia flexibilidad movilidad
+Objetivos prioritarios:
+Avisos:
+  Suspender y revisar la situacion declarada: dolor_precordial [Riesgo Cardiovascular PDF 50; HRU Malaga PDF 7]
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  cierre_tobillos: Fuera de las actividades indicadas.
+  movilidad_cuello: Fuera de las actividades indicadas.
+  estirar_pantorrillas: Fuera de las actividades indicadas.
+  estirar_muslo: Fuera de las actividades indicadas.
+  bici_estatica: Fuera de las actividades indicadas.
+  paseo_asistido: Fuera de las actividades indicadas.
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Sin programa.
+
+Persona: limite-un-minuto-menos | Perfil: pendiente
+Factores:
+Objetivos: resistencia flexibilidad movilidad
+Objetivos prioritarios:
+Avisos:
+  La disponibilidad o tolerancia no permite tres sesiones de 30 minutos.
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Sin programa.
+
+Persona: condicion-adicional | Perfil: pendiente
+Factores: colesterol diabetes sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual
+Objetivos prioritarios: resistencia
+Avisos:
+  Escoger actividad aerobica compatible con la pauta individual. [SEGG/Caja Madrid PDF 10]
+  Seguir el plan personal de control de glucemia y cuidado de los pies. [Guia Riesgo Cardiovascular PDF 48-53]
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+  Revisar la indicacion profesional y las actividades permitidas.
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Sin programa.
+
+Persona: pauta-negativa | Perfil: pendiente
+Factores: colesterol sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual
+Objetivos prioritarios: resistencia
+Avisos:
+  Escoger actividad aerobica compatible con la pauta individual. [SEGG/Caja Madrid PDF 10]
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+  Revisar la indicacion profesional y las actividades permitidas.
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Sin programa.
+
+Persona: colesterol-individual | Perfil: pendiente
+Factores: colesterol sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual
+Objetivos prioritarios: resistencia
+Avisos:
+  Escoger actividad aerobica compatible con la pauta individual. [SEGG/Caja Madrid PDF 10]
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+  Revisar la indicacion profesional y las actividades permitidas.
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Sin programa.
+
+Persona: caidas-sin-equilibrio | Perfil: pendiente
+Nivel: inicial | Adaptacion: supervisada | Esfuerzo central: dentro del esfuerzo indicado por el profesional
+Factores: colesterol caidas requiere-supervision sedentarismo
+Objetivos: resistencia flexibilidad movilidad equilibrio progresion-gradual
+Objetivos prioritarios: resistencia equilibrio
+Avisos:
+  Escoger actividad aerobica compatible con la pauta individual. [SEGG/Caja Madrid PDF 10]
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+  Falta un ejercicio compatible para el objetivo de equilibrio por caidas.
+Actividades excluidas:
+  paseo: Requiere marcha autonoma.
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  cierre_tobillos: Fuera de las actividades indicadas.
+  movilidad_cuello: Fuera de las actividades indicadas.
+  estirar_pantorrillas: Fuera de las actividades indicadas.
+  estirar_muslo: Fuera de las actividades indicadas.
+  equilibrio_apoyo: Fuera de las actividades indicadas.
+  paseo_asistido: Fuera de las actividades indicadas.
+Sesiones:
+  Sin programa.
+
+Persona: inicio-65 | Perfil: ordinaria
+Nivel: inicial | Adaptacion: ordinaria | Esfuerzo central: suave, con pausas
+Factores: sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual fuerza equilibrio
+Objetivos prioritarios:
+Avisos:
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (30 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 3 (30 min): movilidad_hombros 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 5 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 5 (30 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+
+Persona: inicio-85 | Perfil: ordinaria
+Nivel: inicial | Adaptacion: ordinaria | Esfuerzo central: suave, con pausas
+Factores: sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual equilibrio fuerza
+Objetivos prioritarios: equilibrio
+Avisos:
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+  Prioridad preventiva de equilibrio por edad y situacion funcional.
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (30 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 5 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 3 (30 min): movilidad_hombros 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 5 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 5 (30 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+
+Persona: activo-65 | Perfil: ordinaria
+Nivel: habitual | Adaptacion: ordinaria | Esfuerzo central: a un ritmo que permita hablar
+Factores:
+Objetivos: resistencia flexibilidad movilidad equilibrio fuerza
+Objetivos prioritarios:
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 3 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 5 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 7 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+
+Persona: techo-suave | Perfil: ordinaria
+Nivel: habitual | Adaptacion: ordinaria | Esfuerzo central: suave, con pausas
+Factores:
+Objetivos: resistencia flexibilidad movilidad equilibrio fuerza
+Objetivos prioritarios:
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 3 (55 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_hombros 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 5 (55 min): movilidad_hombros 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 7 (55 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+
+Persona: activo-85 | Perfil: ordinaria
+Nivel: habitual | Adaptacion: ordinaria | Esfuerzo central: a un ritmo que permita hablar
+Factores:
+Objetivos: resistencia flexibilidad movilidad equilibrio fuerza
+Objetivos prioritarios:
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 3 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 5 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 7 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+
+Persona: fase-mejora | Perfil: ordinaria
+Nivel: mejora | Adaptacion: ordinaria | Esfuerzo central: a un ritmo que permita hablar
+Factores:
+Objetivos: resistencia flexibilidad movilidad fuerza equilibrio
+Objetivos prioritarios: fuerza
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 3 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 5 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 7 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+
+Persona: fase-mantenimiento | Perfil: ordinaria
+Nivel: mantenimiento | Adaptacion: ordinaria | Esfuerzo central: al ritmo habitual ya tolerado
+Factores:
+Objetivos: resistencia flexibilidad movilidad equilibrio fuerza
+Objetivos prioritarios:
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_cuello 10 min, paseo (al ritmo habitual ya tolerado), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, paseo (al ritmo habitual ya tolerado), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 3 (55 min): movilidad_cuello 10 min, paseo (al ritmo habitual ya tolerado), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_hombros 10 min, paseo (al ritmo habitual ya tolerado), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 5 (55 min): movilidad_hombros 10 min, paseo (al ritmo habitual ya tolerado), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_cuello 10 min, paseo (al ritmo habitual ya tolerado), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 7 (55 min): movilidad_cuello 10 min, paseo (al ritmo habitual ya tolerado), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+
+Persona: fase-reinicio | Perfil: ordinaria
+Nivel: inicial | Adaptacion: ordinaria | Esfuerzo central: suave, con pausas
+Factores:
+Objetivos: resistencia flexibilidad movilidad fuerza equilibrio
+Objetivos prioritarios:
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (40 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 15 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 3 (40 min): movilidad_hombros 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 15 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 5 (40 min): movilidad_cuello 10 min, paseo (suave, con pausas), reduciendo el ritmo al finalizar, 15 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+
+Persona: fuerza-dos-aerobicas | Perfil: clinica
+Nivel: inicial | Adaptacion: clinica | Esfuerzo central: dentro del esfuerzo indicado por el profesional
+Factores: colesterol sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual fuerza
+Objetivos prioritarios: resistencia
+Avisos:
+  Escoger actividad aerobica compatible con la pauta individual. [SEGG/Caja Madrid PDF 10]
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  cierre_tobillos: Fuera de las actividades indicadas.
+  movilidad_cuello: Fuera de las actividades indicadas.
+  estirar_pantorrillas: Fuera de las actividades indicadas.
+  estirar_muslo: Fuera de las actividades indicadas.
+  equilibrio_apoyo: Fuera de las actividades indicadas.
+  paseo_asistido: Fuera de las actividades indicadas.
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (30 min): movilidad_hombros 10 min, bici_estatica (dentro del esfuerzo indicado por el profesional), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    bici_estatica (resistencia): Pedaleo en bicicleta estatica segun tolerancia. [HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 3 (30 min): movilidad_hombros 10 min, paseo (dentro del esfuerzo indicado por el profesional), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 5 (30 min): movilidad_hombros 10 min, bici_estatica (dentro del esfuerzo indicado por el profesional), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    bici_estatica (resistencia): Pedaleo en bicicleta estatica segun tolerancia. [HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+
+Persona: fuerza-una-aerobica | Perfil: pendiente
+Nivel: inicial | Adaptacion: clinica | Esfuerzo central: dentro del esfuerzo indicado por el profesional
+Factores: colesterol sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual
+Objetivos prioritarios: resistencia
+Avisos:
+  Escoger actividad aerobica compatible con la pauta individual. [SEGG/Caja Madrid PDF 10]
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+  Solo hay una combinacion compatible; no permite variar la semana.
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  cierre_tobillos: Fuera de las actividades indicadas.
+  movilidad_cuello: Fuera de las actividades indicadas.
+  estirar_pantorrillas: Fuera de las actividades indicadas.
+  estirar_muslo: Fuera de las actividades indicadas.
+  equilibrio_apoyo: Fuera de las actividades indicadas.
+  paseo_asistido: Fuera de las actividades indicadas.
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Sin programa.
+
+Persona: colesterol-general | Perfil: clinica
+Nivel: inicial | Adaptacion: clinica | Esfuerzo central: dentro del esfuerzo indicado por el profesional
+Factores: colesterol sedentarismo
+Objetivos: resistencia flexibilidad movilidad progresion-gradual fuerza equilibrio
+Objetivos prioritarios: resistencia
+Avisos:
+  Escoger actividad aerobica compatible con la pauta individual. [SEGG/Caja Madrid PDF 10]
+  Inicio aerobico breve. Revisar la tolerancia antes de aumentar el volumen [Ayuntamiento Madrid PDF 32].
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (30 min): movilidad_cuello 10 min, paseo (dentro del esfuerzo indicado por el profesional), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 3 (30 min): movilidad_hombros 10 min, paseo (dentro del esfuerzo indicado por el profesional), reduciendo el ritmo al finalizar, 5 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 5 (30 min): movilidad_cuello 10 min, paseo (dentro del esfuerzo indicado por el profesional), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+
+Persona: agenda-seis | Perfil: ordinaria
+Nivel: mejora | Adaptacion: ordinaria | Esfuerzo central: a un ritmo que permita hablar
+Factores:
+Objetivos: resistencia flexibilidad movilidad fuerza equilibrio
+Objetivos prioritarios: fuerza
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 3 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 5 (55 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+
+Persona: limite-exacto-30 | Perfil: ordinaria
+Nivel: habitual | Adaptacion: ordinaria | Esfuerzo central: a un ritmo que permita hablar
+Factores:
+Objetivos: resistencia flexibilidad movilidad equilibrio fuerza
+Objetivos prioritarios:
+Avisos:
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (30 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (30 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 5 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (30 min): movilidad_cuello 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 5 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 6 (30 min): movilidad_hombros 10 min, paseo (a un ritmo que permita hablar), reduciendo el ritmo al finalizar, 5 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo (resistencia): Caminar en llano a un ritmo tolerado. [SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+
+Persona: mantenimiento-con-apoyo | Perfil: supervisada
+Nivel: mantenimiento | Adaptacion: supervisada | Esfuerzo central: suave, con pausas
+Factores: movilidad-limitada requiere-supervision ayuda_parcial
+Objetivos: resistencia flexibilidad movilidad equilibrio fuerza
+Objetivos prioritarios: equilibrio
+Avisos:
+  Prioridad preventiva de equilibrio por edad y situacion funcional.
+Actividades excluidas:
+  paseo: Requiere marcha autonoma.
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  bici_estatica: Falta bicicleta_estatica
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_cuello 10 min, paseo_asistido (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo_asistido (resistencia): Paseos cortos en llano con la ayuda necesaria y descansos. [Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, paseo_asistido (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    paseo_asistido (resistencia): Paseos cortos en llano con la ayuda necesaria y descansos. [Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_cuello 10 min, paseo_asistido (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, cierre_tobillos y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo_asistido (resistencia): Paseos cortos en llano con la ayuda necesaria y descansos. [Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    cierre_tobillos (flexibilidad): Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar. [SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_cuello 10 min, paseo_asistido (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_cuello (movilidad): Con hombros relajados, inclinar suavemente el cuello a un lado, volver al centro y alternar sin forzar. [HRU Malaga PDF 10]
+    paseo_asistido (resistencia): Paseos cortos en llano con la ayuda necesaria y descansos. [Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+
+Persona: pauta-respiratoria-limitada | Perfil: clinica
+Nivel: mejora | Adaptacion: clinica | Esfuerzo central: suave, con pausas
+Factores: respiratoria
+Objetivos: resistencia flexibilidad movilidad equilibrio fuerza
+Objetivos prioritarios: resistencia
+Avisos:
+  Aclarar tipo de afeccion y esfuerzo indicado; la guia describe EPOC. [Ejercicio fisico es salud cap. 7]
+Actividades excluidas:
+  estirar_pantorrillas: Falta pared
+  estirar_muslo: Falta banco
+  cierre_tobillos: Fuera de las actividades indicadas.
+  movilidad_cuello: Fuera de las actividades indicadas.
+  estirar_pantorrillas: Fuera de las actividades indicadas.
+  estirar_muslo: Fuera de las actividades indicadas.
+  paseo_asistido: Fuera de las actividades indicadas.
+  paseo: Fuera de las actividades indicadas.
+  paseo_asistido: Requiere acompanamiento.
+Sesiones:
+  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada.
+  Dia 1 (55 min): movilidad_hombros 10 min, bici_estatica (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    bici_estatica (resistencia): Pedaleo en bicicleta estatica segun tolerancia. [HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 2 (55 min): movilidad_hombros 10 min, bici_estatica (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    bici_estatica (resistencia): Pedaleo en bicicleta estatica segun tolerancia. [HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 4 (55 min): movilidad_hombros 10 min, bici_estatica (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, levantarse_silla con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    bici_estatica (resistencia): Pedaleo en bicicleta estatica segun tolerancia. [HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56]
+    levantarse_silla (fuerza): Sentarse y levantarse de una silla estable, usando los brazos si precisa. [Ayuntamiento Madrid PDF 31, 49]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+  Dia 6 (55 min): movilidad_hombros 10 min, bici_estatica (suave, con pausas), reduciendo el ritmo al finalizar, 30 min, equilibrio_apoyo con pausas 5 min, estirar_munecas y recuperacion 10 min.
+    movilidad_hombros (movilidad): Movilidad suave de hombros, progresiva, con descansos y sin forzar. [HRU Malaga PDF 9-11]
+    bici_estatica (resistencia): Pedaleo en bicicleta estatica segun tolerancia. [HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56]
+    equilibrio_apoyo (equilibrio): Alternar el apoyo sobre cada pie con el respaldo de una silla estable. [Ayuntamiento Madrid PDF 34]
+    estirar_munecas (flexibilidad): Tras reducir el ritmo, estirar suavemente las munecas con pausas, sin mantener el gesto todo el bloque. [SEGG/Caja Madrid PDF 25; HRU Malaga PDF 7]
+Validacion: TRUE
