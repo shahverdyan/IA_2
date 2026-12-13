@@ -1,12 +1,11 @@
 # Jerarquía de la ontología
 
-Las 62 clases declaradas en el OWL se agrupan por clase raíz. Cada flecha enlaza una clase con una subclase. Las restricciones sobre valores se pueden consultar en Protégé.
+Las 55 clases declaradas en el OWL se agrupan por clase raíz. Cada flecha enlaza una clase con una subclase. Las restricciones sobre valores se pueden consultar en Protégé.
 
 ## ActividadFísica
 
 ```mermaid
 flowchart LR
-  C3["ActividadFísica"] --> C1["ActividadCotidiana"]
   C3["ActividadFísica"] --> C10["Deporte"]
   C3["ActividadFísica"] --> C12["Ejercicio"]
   C12["Ejercicio"] --> C2["ActividadDeCatalogo"]
@@ -35,13 +34,6 @@ flowchart LR
   C23["FaseDeSesión"] --> C24["Finalización"]
   C23["FaseDeSesión"] --> C28["InicioSuave"]
   C23["FaseDeSesión"] --> C51["ProgresiónDelEsfuerzo"]
-```
-
-## InstrumentoDeMedición
-
-```mermaid
-flowchart LR
-  C29["InstrumentoDeMedición"] --> C20["EscalaDeBorg"]
 ```
 
 ## NivelDeFormaFísica
@@ -103,4 +95,4 @@ flowchart LR
 
 ## Clases raíz sin subclases declaradas
 
-AvisoDePlanificacion, BloqueoDePlanificacion, Contraindicación, FactorDePlanificacion, FuenteDocumental, Material, ParámetroDeSesión, PerfilDeSalud, ProgramaDeEjercicio, Riesgo, SesiónDeEjercicio, Síntoma, ValoracionDePlanificacion.
+AvisoDePlanificacion, BloqueoDePlanificacion, FactorDePlanificacion, FuenteDocumental, Material, PerfilDeSalud, ProgramaDeEjercicio, SesiónDeEjercicio, ValoracionDePlanificacion.

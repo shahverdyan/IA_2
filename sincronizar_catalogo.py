@@ -48,19 +48,24 @@ def relacion(grafo, sujeto, propiedad, clase):
     return codigo(grafo, unico(grafo, sujeto, propiedad), clase)
 
 
+def booleano(grafo, sujeto, propiedad):
+    valor = unico(grafo, sujeto, propiedad)
+    if not isinstance(valor, Literal) or valor.datatype != XSD.boolean or valor.ill_typed:
+        raise ValueError(f"{sujeto}: {propiedad} debe ser booleano")
+    return valor.toPython()
+
+
 def actividad(grafo, sujeto):
     identificador = codigo(grafo, sujeto, SBC.ActividadDeCatalogo)
     familia = relacion(grafo, sujeto, SBC.esDeTipo, SBC.TipoDeEjercicio)
     objetivo = relacion(grafo, sujeto, SBC.persigueObjetivo, SBC.ObjetivoDeEjercicio)
     lineas = [f"  (actividad (id {identificador}) (familia {familia}) (objetivo {objetivo})"]
     for atributo in ("precisaAutonomia", "precisaSupervision"):
-        valor = unico(grafo, sujeto, SBC[atributo])
-        if not isinstance(valor, Literal) or valor.datatype != XSD.boolean or valor.ill_typed:
-            raise ValueError(f"{sujeto}: {atributo} debe ser booleano")
-        if valor.toPython():
+        if booleano(grafo, sujeto, SBC[atributo]):
             lineas.append(f"    ({atributo} si)")
     for slot, propiedad, clase in (
         ("material", SBC.requiereMaterial, SBC.Material),
+        ("recomendada", SBC.recomendadaPara, SBC.EnfermedadOCircunstancia),
         ("evitar", SBC.excluirEnCatalogoPara, SBC.EnfermedadOCircunstancia),
     ):
         valores = sorted(codigo(grafo, v, clase) for v in grafo.objects(sujeto, propiedad))
@@ -73,9 +78,18 @@ def actividad(grafo, sujeto):
 
 def pauta(grafo, sujeto):
     condicion = relacion(grafo, sujeto, SBC.paraCondicion, SBC.EnfermedadOCircunstancia)
-    objetivo = relacion(grafo, sujeto, SBC.objetivoDePauta, SBC.ObjetivoDeEjercicio)
+    objetivos = sorted(codigo(grafo, v, SBC.ObjetivoDeEjercicio)
+                       for v in grafo.objects(sujeto, SBC.objetivoDePauta))
+    if not objetivos:
+        raise ValueError(f"{sujeto} requiere al menos un objetivo")
+    dias = unico(grafo, sujeto, SBC.diasRecomendados)
+    if not isinstance(dias, Literal) or dias.datatype != XSD.integer or dias.ill_typed or not 3 <= int(dias) <= 7:
+        raise ValueError(f"{sujeto}: diasRecomendados debe ser un entero de 3 a 7")
+    forma = "".join(f" ({slot} si)" for slot, propiedad in (("cierreProlongado", SBC.cierreProlongado),
+                                                             ("porBloques", SBC.aerobicoPorBloques))
+                    if booleano(grafo, sujeto, propiedad))
     return "\n".join((
-        f"  (pauta (condicion {condicion}) (objetivo {objetivo})",
+        f"  (pauta (condicion {condicion}) (objetivo {' '.join(objetivos)}) (dias {int(dias)}){forma}",
         f"    (precaucion {cadena_clips(grafo, sujeto, SBC.precaucion)})",
         f"    (fuente {cadena_clips(grafo, sujeto, SBC.referenciaGuia)}))",
     ))

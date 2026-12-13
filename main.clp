@@ -30,22 +30,22 @@
 
   ; Actividad habitual y disponibilidad. El valor -1 indica que no se ha respondido.
   (slot diasActividadHabitual (type INTEGER) (range -1 7) (default -1))
-  (slot minutosActividadHabitual (type INTEGER) (range -1 1440) (default -1))
+  (slot minutosActividadHabitual (type INTEGER) (range -1 600) (default -1))
   (slot diasDisponibles (type INTEGER) (range -1 7) (default -1))
-  (slot minutosDisponibles (type INTEGER) (range -1 1440) (default -1))
+  (slot minutosDisponibles (type INTEGER) (range -1 240) (default -1))
 
   ; Tiempo total asumible, incluidas pausas. En perfiles clinicos recoger
   ; los limites de la pauta profesional, tambien para los dias disponibles.
-  (slot minutosTolerados (type INTEGER) (range -1 1440) (default -1))
+  (slot minutosTolerados (type INTEGER) (range -1 240) (default -1))
 
   (slot experienciaPrograma
     (allowed-symbols sin_respuesta iniciando inicial_superado objetivo_alcanzado)
     (default sin_respuesta))
   (slot esfuerzoIndicado (allowed-symbols sin_dato suave conversacional) (default sin_dato))
-  (slot alcancePauta (allowed-symbols individual catalogo_general) (default individual))
   (multislot disponeMaterial (type SYMBOL) (default desconocido))
   (multislot tieneCondicion (type SYMBOL) (default desconocida))
-  ; Actividades indicadas para esta persona considerando TODAS sus condiciones.
+  ; Actividades que permite la pauta, considerando TODAS las condiciones.
+  ; Vacia si la pauta no las limita. En personas dependientes es obligatoria.
   (multislot actividadesIndicadas (type SYMBOL)))
 
 ; Perfil inferido por persona. Se consulta como objeto en la planificación.
@@ -56,17 +56,23 @@
   (slot esfuerzo (allowed-symbols suave conversacional habitual_tolerado segun_pauta)))
 
 (deftemplate atendida (slot persona))
+; Una opcion reune las actividades que pueden formar una sesion compatible.
 (deftemplate opcion-sesion
-  (slot persona) (slot inicio) (slot aerobica) (slot complemento) (slot cierre)
-  (slot familia) (slot prioritaria))
+  (slot persona) (slot aerobica) (slot complemento) (slot cierre)
+  (slot familia) (slot prioritaria) (slot recomendaciones))
+(deftemplate combinaciones (slot persona) (slot numero))
+(deftemplate semana (slot persona) (slot dias))
 (deftemplate calendario
-  (slot persona) (slot numero) (slot principal) (slot esfuerzo)
-  (slot indice (default 1)))
+  (slot persona) (slot numero) (slot inicio) (slot bloque) (slot final)
+  (slot topeAerobico) (slot ejercicios) (slot esfuerzo) (slot indice (default 1)))
 
 (deftemplate valoracion (slot persona) (slot perfil))
 (deftemplate factor (slot persona) (slot tipo))
 (deftemplate objetivo (slot persona) (slot tipo))
 (deftemplate prioridad (slot persona) (slot tipo))
+; Dias y forma de la sesion que aconseja la pauta de cada condicion.
+(deftemplate frecuencia (slot persona) (slot condicion) (slot dias))
+(deftemplate ajuste (slot persona) (slot tipo) (slot condicion))
 (deftemplate aviso (slot persona) (slot mensaje))
 (deftemplate bloqueo (slot persona) (slot motivo))
 
@@ -79,19 +85,34 @@
   (multislot material)
   (slot precisaAutonomia (default no))
   (slot precisaSupervision (default no))
+  (multislot recomendada)
   (multislot evitar)
   (slot tecnica)
   (slot fuente))
 
 (deftemplate pauta
   (slot condicion)
-  (slot objetivo)
+  (multislot objetivo)
+  (slot dias (type INTEGER) (range 3 7))
+  (slot cierreProlongado (default no))
+  (slot porBloques (default no))
   (slot precaucion)
   (slot fuente))
 
 (deftemplate exclusion (slot persona) (slot actividad) (slot motivo))
 
 (deftemplate candidata (slot persona) (slot actividad) (slot familia))
+
+(deftemplate recomendacion (slot persona) (slot actividad) (slot condicion))
+
+; Limites de la sesion por nivel: duracion maxima, minutos aerobicos y numero
+; de ejercicios complementarios. Los minutos los reparte PLANIFICACION.
+(deftemplate volumen (slot nivel) (slot maximo) (slot aerobico) (slot ejercicios))
+(deffacts volumenes
+  (volumen (nivel inicial) (maximo 40) (aerobico 15) (ejercicios 2))
+  (volumen (nivel habitual) (maximo 60) (aerobico 30) (ejercicios 2))
+  (volumen (nivel mejora) (maximo 60) (aerobico 30) (ejercicios 3))
+  (volumen (nivel mantenimiento) (maximo 90) (aerobico 45) (ejercicios 4)))
 
 ; Corresponde a ProgramaDeEjercicio. Cada dia enlaza con sesion(persona, dia).
 (deftemplate programa
@@ -102,11 +123,12 @@
 (deftemplate sesion
   (slot persona)
   (slot dia)
-  (slot calentamiento)
-  (slot cierre)
+  (multislot calentamiento)
   (slot aerobica)
-  (slot complemento)
+  (multislot complemento)
   (slot familiaComplemento)
+  (slot cierre)
+  ; Minutos de calentamiento, aerobico, complementos y vuelta a la calma.
   (slot inicio)
   (slot principal)
   (slot funcional)
@@ -123,7 +145,7 @@
 ; INICIO del catalogo generado desde OWL
 (deffacts conocimiento
 
-  (vocabulario (materiales banco banda_elastica bicicleta_estatica pared silla) (condiciones cardiovascular colesterol diabetes dolor_precordial lesion_pie_diabetico musculoesqueletica neuropatia_pies obesidad osteoporosis protesis_cadera_reciente respiratoria))
+  (vocabulario (materiales banco banda_elastica bicicleta_estatica pared piscina silla) (condiciones cardiovascular colesterol diabetes dolor_precordial lesion_pie_diabetico musculoesqueletica neuropatia_pies obesidad osteoporosis protesis_cadera_reciente respiratoria))
 
   ; Actividades
   (actividad (id movilidad_hombros) (familia inicio) (objetivo movilidad)
@@ -136,18 +158,21 @@
 
   (actividad (id paseo) (familia aerobica) (objetivo resistencia)
     (precisaAutonomia si)
+    (recomendada cardiovascular colesterol diabetes musculoesqueletica obesidad osteoporosis respiratoria)
     (evitar neuropatia_pies)
     (tecnica "Caminar en llano a un ritmo tolerado.")
     (fuente "SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 56"))
 
   (actividad (id paseo_asistido) (familia aerobica) (objetivo resistencia)
     (precisaSupervision si)
+    (recomendada cardiovascular colesterol diabetes musculoesqueletica obesidad osteoporosis respiratoria)
     (evitar neuropatia_pies)
     (tecnica "Paseos cortos en llano con la ayuda necesaria y descansos.")
     (fuente "Ayuntamiento Madrid PDF 48-49; Ejercicio fisico es salud PDF 56"))
 
   (actividad (id bici_estatica) (familia aerobica) (objetivo resistencia)
     (material bicicleta_estatica)
+    (recomendada cardiovascular colesterol diabetes musculoesqueletica neuropatia_pies obesidad respiratoria)
     (tecnica "Pedaleo en bicicleta estatica segun tolerancia.")
     (fuente "HRU Malaga PDF 8; Ejercicio fisico es salud PDF 56"))
 
@@ -181,42 +206,89 @@
     (tecnica "Tras reducir el ritmo, sentado en una silla con los talones apoyados, movilizar los tobillos suavemente y descansar.")
     (fuente "SEGG/Caja Madrid PDF 24; HRU Malaga PDF 7"))
 
+  (actividad (id natacion) (familia aerobica) (objetivo resistencia)
+    (precisaAutonomia si)
+    (material piscina)
+    (recomendada colesterol diabetes musculoesqueletica neuropatia_pies obesidad)
+    (evitar protesis_cadera_reciente)
+    (tecnica "Nadar a un ritmo suave si ya se sabe nadar, descansando entre largos.")
+    (fuente "SEGG/Caja Madrid PDF 10; Ejercicio fisico es salud PDF 45, 56"))
+
+  (actividad (id baile) (familia aerobica) (objetivo resistencia)
+    (precisaAutonomia si)
+    (recomendada colesterol)
+    (evitar neuropatia_pies protesis_cadera_reciente)
+    (tecnica "Bailar con musica de ritmo moderado, sin giros bruscos.")
+    (fuente "SEGG/Caja Madrid PDF 10; Ayuntamiento Madrid PDF 42"))
+
+  (actividad (id giros_cintura) (familia inicio) (objetivo movilidad)
+    (evitar protesis_cadera_reciente)
+    (tecnica "De pie y con las manos en la cintura, dibujar circulos suaves hacia ambos lados.")
+    (fuente "HRU Malaga PDF 14"))
+
+  (actividad (id sentadilla_suave) (familia fuerza) (objetivo fuerza)
+    (precisaAutonomia si)
+    (evitar protesis_cadera_reciente)
+    (tecnica "Con los pies a la anchura de las caderas, flexionar y extender las piernas como si fuera a sentarse.")
+    (fuente "HRU Malaga PDF 17"))
+
+  (actividad (id extension_rodilla) (familia fuerza) (objetivo fuerza)
+    (material silla)
+    (tecnica "Sentado con la espalda apoyada, extender una pierna despacio, bajarla y alternar.")
+    (fuente "SEGG/Caja Madrid PDF 17"))
+
+  (actividad (id ponerse_puntillas) (familia fuerza) (objetivo fuerza)
+    (material silla)
+    (tecnica "De pie y sujeto al respaldo de una silla, elevarse de puntillas y bajar despacio.")
+    (fuente "SEGG/Caja Madrid PDF 16"))
+
+  (actividad (id elevar_brazos_banda) (familia fuerza) (objetivo fuerza)
+    (material banda_elastica)
+    (tecnica "Elevar los brazos estirando la banda elastica, con control y sin contener la respiracion.")
+    (fuente "SEGG/Caja Madrid PDF 12-13"))
+
+  (actividad (id marcha_talon_punta) (familia equilibrio) (objetivo equilibrio)
+    (material pared)
+    (evitar neuropatia_pies)
+    (tecnica "Caminar en linea recta junto a una pared, apoyando el talon justo delante de la punta del otro pie.")
+    (fuente "SEGG/Caja Madrid PDF 21"))
+
   ; Pautas por condicion declarada
-  (pauta (condicion cardiovascular) (objetivo resistencia)
+  (pauta (condicion cardiovascular) (objetivo resistencia) (dias 5) (cierreProlongado si)
     (precaucion "Respetar el esfuerzo y la frecuencia indicados; suspender ante dolor precordial.")
-    (fuente "HRU Malaga PDF 7-8"))
+    (fuente "HRU Malaga PDF 5, 7-8; Guia Riesgo Cardiovascular PDF 42"))
 
-  (pauta (condicion diabetes) (objetivo resistencia)
+  (pauta (condicion diabetes) (objetivo fuerza resistencia) (dias 4)
     (precaucion "Seguir el plan personal de control de glucemia y cuidado de los pies.")
-    (fuente "Guia Riesgo Cardiovascular PDF 48-53"))
+    (fuente "Guia Riesgo Cardiovascular PDF 48-55; Ejercicio fisico es salud PDF 55"))
 
-  (pauta (condicion neuropatia_pies) (objetivo resistencia)
+  (pauta (condicion neuropatia_pies) (objetivo resistencia) (dias 4)
     (precaucion "Neuropatia con perdida de sensibilidad declarada: se prioriza el pedaleo para reducir traumatismos en los pies.")
-    (fuente "Ejercicio fisico es salud PDF 53, 56"))
+    (fuente "Ejercicio fisico es salud PDF 53, 56; Guia Riesgo Cardiovascular PDF 52, 54"))
 
-  (pauta (condicion osteoporosis) (objetivo fuerza)
+  (pauta (condicion osteoporosis) (objetivo equilibrio fuerza) (dias 3)
     (precaucion "Evitar impacto excesivo y cuidar la postura durante el fortalecimiento.")
-    (fuente "Ejercicio fisico es salud PDF 68"))
+    (fuente "Ejercicio fisico es salud PDF 66-68"))
 
-  (pauta (condicion protesis_cadera_reciente) (objetivo flexibilidad)
-    (precaucion "Se omite el estiramiento posterior del muslo en banco en esta fase.")
-    (fuente "SEGG/Caja Madrid PDF 23"))
+  (pauta (condicion protesis_cadera_reciente) (objetivo flexibilidad) (dias 3)
+    (precaucion "No cruzar las piernas ni doblar la cadera mas de 90 grados; se omite el estiramiento del muslo en banco.")
+    (fuente "SEGG/Caja Madrid PDF 12, 22-23"))
 
-  (pauta (condicion colesterol) (objetivo resistencia)
-    (precaucion "Escoger actividad aerobica compatible con la pauta individual.")
-    (fuente "SEGG/Caja Madrid PDF 10"))
+  (pauta (condicion colesterol) (objetivo resistencia) (dias 5)
+    (precaucion "Dar prioridad al ejercicio aerobico frecuente, compatible con la pauta individual.")
+    (fuente "Guia Riesgo Cardiovascular PDF 56; SEGG/Caja Madrid PDF 10"))
 
-  (pauta (condicion obesidad) (objetivo resistencia)
-    (precaucion "Adaptar el ejercicio aerobico a la capacidad actual.")
-    (fuente "Ejercicio fisico es salud cap. 5"))
+  (pauta (condicion obesidad) (objetivo resistencia) (dias 5)
+    (precaucion "Elegir actividades de bajo impacto y aumentar el volumen poco a poco.")
+    (fuente "Ejercicio fisico es salud PDF 41-45"))
 
-  (pauta (condicion respiratoria) (objetivo resistencia)
-    (precaucion "Aclarar tipo de afeccion y esfuerzo indicado; la guia describe EPOC.")
-    (fuente "Ejercicio fisico es salud cap. 7"))
+  (pauta (condicion respiratoria) (objetivo resistencia) (dias 3) (porBloques si)
+    (precaucion "Ejercicio aerobico en bloques cortos con descansos; aclarar el tipo de afeccion, la guia describe EPOC.")
+    (fuente "Ejercicio fisico es salud PDF 59-62"))
 
-  (pauta (condicion musculoesqueletica) (objetivo movilidad)
-    (precaucion "Elegir solo movimientos indicados para la articulacion afectada.")
-    (fuente "Ayuntamiento Madrid PDF 49; Ejercicio fisico es salud cap. 11")))
+  (pauta (condicion musculoesqueletica) (objetivo flexibilidad movilidad) (dias 3)
+    (precaucion "Elegir movimientos que no causen dolor en la articulacion afectada.")
+    (fuente "Ejercicio fisico es salud PDF 98; SEGG/Caja Madrid PDF 10; Ayuntamiento Madrid PDF 49")))
 
 ; FIN del catalogo generado desde OWL
 
@@ -310,31 +382,53 @@
 
 (defrule VALORACION::aplicar-pauta
   (factor (persona ?p) (tipo ?c))
-  (pauta (condicion ?c) (objetivo ?o) (precaucion ?a) (fuente ?f))
+  (pauta (condicion ?c) (objetivo $? ?o $?) (precaucion ?a) (fuente ?f))
   =>
-  (assert (objetivo (persona ?p) (tipo ?o)))
   (assert (prioridad (persona ?p) (tipo ?o)))
   (assert
     (aviso (persona ?p)
       (mensaje (str-cat ?a " [" ?f "]")))))
 
-(deffunction MAIN::requiere-lista (?autonomia ?alcance $?condiciones)
-  ; Solo un permiso expreso de actividad general con colesterol aislado
-  ; exime de enumerar actividades. Toda lista indicada sigue siendo vinculante.
-  (return (or (eq ?autonomia dependiente)
-              (and (> (length$ ?condiciones) 0)
-                   (not (and (eq ?alcance catalogo_general)
-                             (eq ?condiciones (create$ colesterol))))))))
+(defrule VALORACION::frecuencia-de-la-pauta
+  (factor (persona ?p) (tipo ?c))
+  (pauta (condicion ?c) (dias ?n))
+  =>
+  (assert (frecuencia (persona ?p) (condicion ?c) (dias ?n))))
 
-(defrule VALORACION::falta-pauta
-  (Persona (id ?p) (autonomia ?a) (tieneCondicion $?c) (alcancePauta ?alcance)
-    (autorizacionMedica ?ok) (actividadesIndicadas $?permitidas))
+; Con las dos condiciones la guia sube a cinco dias [Ejercicio fisico es salud PDF 55].
+(defrule VALORACION::diabetes-con-obesidad
+  (factor (persona ?p) (tipo diabetes))
+  (factor (persona ?p) (tipo obesidad))
+  ?f <- (frecuencia (persona ?p) (condicion diabetes) (dias ~5))
+  =>
+  (modify ?f (dias 5)))
+
+(defrule VALORACION::alargar-cierre
+  (factor (persona ?p) (tipo ?c))
+  (pauta (condicion ?c) (cierreProlongado si))
+  =>
+  (assert (ajuste (persona ?p) (tipo cierre-prolongado) (condicion ?c))))
+
+(defrule VALORACION::aerobico-por-bloques
+  (factor (persona ?p) (tipo ?c))
+  (pauta (condicion ?c) (porBloques si))
+  =>
+  (assert (ajuste (persona ?p) (tipo por-bloques) (condicion ?c))))
+
+; Cualquier enfermedad declarada, o la dependencia, exige autorizacion medica.
+(defrule VALORACION::falta-autorizacion
+  (Persona (id ?p) (autonomia ?a) (tieneCondicion $?c) (autorizacionMedica ?ok))
   (test (or (eq ?ok no)
-            (and (or (> (length$ ?c) 0) (eq ?a dependiente)) (neq ?ok si))
-            (and (requiere-lista ?a ?alcance ?c) (= (length$ ?permitidas) 0))))
+            (and (or (> (length$ ?c) 0) (eq ?a dependiente)) (neq ?ok si))))
   =>
   (assert (bloqueo (persona ?p)
-    (motivo "Revisar la indicacion profesional y las actividades permitidas."))))
+    (motivo "Falta la autorizacion medica para realizar ejercicio."))))
+
+(defrule VALORACION::falta-lista-en-dependencia
+  (Persona (id ?p) (autonomia dependiente) (actividadesIndicadas))
+  =>
+  (assert (bloqueo (persona ?p)
+    (motivo "Con dependencia, un profesional debe indicar las actividades permitidas."))))
 
 (defrule VALORACION::condicion-no-cubierta
   (Persona (id ?p) (tieneCondicion $? ?c&~desconocida&~lesion_pie_diabetico&~dolor_precordial $?))
@@ -461,7 +555,7 @@
   =>
   (assert
     (exclusion (persona ?p) (actividad ?a)
-      (motivo "Requiere marcha autonoma."))))
+      (motivo "Requiere moverse con autonomia."))))
 
 (defrule SELECCION::excluir-por-supervision
   (Persona (id ?p) (supervisionDisponible ~si))
@@ -490,22 +584,36 @@
   =>
   (assert (candidata (persona ?p) (actividad ?a) (familia ?f))))
 
+; Las actividades que la guia aconseja para una condicion pasan por delante,
+; siempre que hayan superado todos los vetos.
+(defrule SELECCION::recomendar-por-condicion
+  (declare (salience -20))
+  (factor (persona ?p) (tipo ?c))
+  (actividad (id ?a) (recomendada $? ?c $?))
+  (candidata (persona ?p) (actividad ?a))
+  =>
+  (assert (recomendacion (persona ?p) (actividad ?a) (condicion ?c))))
+
 ; -----------------------------------------------------------------------------
 ; 6. Construccion de la semana
 ; -----------------------------------------------------------------------------
 
-; Una opcion es una sesion completa y compatible. La variedad se mide sobre
-; estas cuatro actividades, despues de todos los vetos y antes de emitir dias.
+(deffunction MAIN::es-prioridad (?p ?objetivo)
+  (return (any-factp ((?r prioridad)) (and (eq ?r:persona ?p) (eq ?r:tipo ?objetivo)))))
+
+; Una opcion fija la actividad aerobica, el primer ejercicio complementario y
+; el cierre. El calentamiento usa todos los movimientos compatibles.
 (defrule PLANIFICACION::combinar
-  (candidata (persona ?p) (familia inicio) (actividad ?i))
   (candidata (persona ?p) (familia aerobica) (actividad ?a))
+  (exists (candidata (persona ?p) (familia inicio)))
   (candidata (persona ?p) (familia ?f&fuerza|flexibilidad|equilibrio) (actividad ?b))
   (candidata (persona ?p) (familia cierre) (actividad ?c))
   (actividad (id ?b) (objetivo ?o))
   =>
-  (assert (opcion-sesion (persona ?p) (inicio ?i) (aerobica ?a)
-    (complemento ?b) (cierre ?c) (familia ?f)
-    (prioritaria (any-factp ((?pr prioridad)) (and (eq ?pr:persona ?p) (eq ?pr:tipo ?o)))))))
+  (assert (opcion-sesion (persona ?p) (aerobica ?a) (complemento ?b) (cierre ?c) (familia ?f)
+    (prioritaria (es-prioridad ?p ?o))
+    (recomendaciones (length$ (find-all-facts ((?r recomendacion))
+      (and (eq ?r:persona ?p) (eq ?r:actividad ?a))))))))
 
 (deffunction MAIN::hay-familia (?p ?familia)
   (return (any-factp ((?c candidata)) (and (eq ?c:persona ?p) (eq ?c:familia ?familia)))))
@@ -518,70 +626,137 @@
   (assert (bloqueo (persona ?p)
     (motivo "Falta un ejercicio compatible para el objetivo de equilibrio por caidas."))))
 
-(defrule PLANIFICACION::evaluar-calendario
+(defrule PLANIFICACION::contar-combinaciones
   (declare (salience -10))
-  (object (is-a PerfilDeEjercicio) (persona ?p) (nivel ?nivel) (esfuerzo ?esfuerzo))
-  (Persona (id ?p) (diasActividadHabitual ?d) (minutosActividadHabitual ?h)
-    (diasDisponibles ?n) (minutosDisponibles ?t) (minutosTolerados ?l))
+  (object (is-a PerfilDeEjercicio) (persona ?p))
   (not (bloqueo (persona ?p)))
+  (not (combinaciones (persona ?p)))
+  =>
+  (assert (combinaciones (persona ?p)
+    (numero (length$ (find-all-facts ((?o opcion-sesion)) (eq ?o:persona ?p)))))))
+
+(defrule PLANIFICACION::sin-variedad
+  (combinaciones (persona ?p) (numero 0|1))
+  =>
+  (bind ?faltan (create$))
+  (foreach ?fase (create$ inicio aerobica cierre)
+    (if (not (hay-familia ?p ?fase)) then (bind ?faltan (create$ ?faltan ?fase))))
+  (if (not (or (hay-familia ?p fuerza) (hay-familia ?p equilibrio) (hay-familia ?p flexibilidad)))
+    then (bind ?faltan (create$ ?faltan complemento)))
+  (bind ?motivo "Solo hay una combinacion compatible; no permite variar la semana.")
+  (if (> (length$ ?faltan) 0) then
+    (bind ?motivo (str-cat "Faltan actividades compatibles para: " (implode$ ?faltan) ".")))
+  (assert (bloqueo (persona ?p) (motivo ?motivo))))
+
+; Con varias condiciones manda la mas limitante: la que aconseja menos dias.
+(deffunction MAIN::dias-de-la-pauta (?p)
+  (bind ?dias 0)
+  (do-for-all-facts ((?f frecuencia)) (eq ?f:persona ?p)
+    (if (or (= ?dias 0) (< ?f:dias ?dias)) then (bind ?dias ?f:dias)))
+  (return ?dias))
+
+(deffunction MAIN::contar-familia (?p $?familias)
+  (return (length$ (find-all-facts ((?c candidata))
+    (and (eq ?c:persona ?p) (member$ ?c:familia ?familias))))))
+
+; Dias: los habituales o los de la pauta, dentro de los disponibles. Quien
+; empieza no parte de sus habitos, sino de tres dias o de los de la pauta.
+(defrule PLANIFICACION::decidir-dias
+  (combinaciones (persona ?p) (numero ?c&:(> ?c 1)))
+  (object (is-a PerfilDeEjercicio) (persona ?p) (nivel ?nivel))
+  (Persona (id ?p) (diasActividadHabitual ?d) (diasDisponibles ?n))
+  =>
+  (bind ?dias (max 3 (dias-de-la-pauta ?p)))
+  (if (neq ?nivel inicial) then (bind ?dias (max ?dias ?d)))
+  ; Si todos los complementos son de fuerza, espaciar incluso al repetir la semana.
+  (if (= (contar-familia ?p equilibrio flexibilidad) 0) then (bind ?dias 3))
+  (assert (semana (persona ?p) (dias (min ?n ?dias)))))
+
+; Tiempos: reparte la sesion en inicio, parte principal y final, y fija cuantos
+; ejercicios complementarios caben junto al trabajo aerobico.
+(defrule PLANIFICACION::decidir-tiempos
+  (semana (persona ?p) (dias ?dias))
+  (object (is-a PerfilDeEjercicio) (persona ?p) (nivel ?nivel) (esfuerzo ?esfuerzo))
+  (volumen (nivel ?nivel) (maximo ?maximo) (aerobico ?tope) (ejercicios ?ejercicios))
+  (Persona (id ?p) (diasActividadHabitual ?d) (minutosActividadHabitual ?h)
+    (minutosDisponibles ?t) (minutosTolerados ?l))
   (not (calendario (persona ?p)))
   (not (programa (persona ?p)))
   =>
-  (bind ?opciones (find-all-facts ((?o opcion-sesion)) (eq ?o:persona ?p)))
-  (if (< (length$ ?opciones) 2)
-    then
-      (bind ?faltan (create$))
-      (foreach ?fase (create$ inicio aerobica cierre)
-        (if (not (hay-familia ?p ?fase)) then (bind ?faltan (create$ ?faltan ?fase))))
-      (if (not (or (hay-familia ?p fuerza) (hay-familia ?p equilibrio) (hay-familia ?p flexibilidad)))
-        then (bind ?faltan (create$ ?faltan complemento)))
-      (bind ?motivo "Solo hay una combinacion compatible; no permite variar la semana.")
-      (if (> (length$ ?faltan) 0) then
-        (bind ?motivo (str-cat "Faltan actividades compatibles para: " (implode$ ?faltan) ".")))
-      (assert (bloqueo (persona ?p) (motivo ?motivo)))
-    else
-      (bind ?dias (min ?n (max 3 ?d)))
-      (if (eq ?nivel inicial) then (bind ?dias 3))
-      ; Si todos los complementos son de fuerza, espaciar incluso al repetir la semana.
-      (if (not (or (hay-familia ?p equilibrio) (hay-familia ?p flexibilidad)))
-        then (bind ?dias 3))
-      ; Limites didacticos del bloque central, incluyendo pausas.
-      (bind ?tope 30)
-      (if (eq ?nivel inicial) then (bind ?tope 15))
-      (bind ?principal (min ?tope (max 5 (div (* ?d ?h) ?dias)) (- (min ?t ?l) 25)))
-      (assert (calendario (persona ?p) (numero ?dias) (principal ?principal) (esfuerzo ?esfuerzo)))))
+  ; Duracion: la que permiten el nivel, la agenda y la tolerancia, de cinco en cinco.
+  (bind ?total (* 5 (div (min ?t ?l ?maximo) 5)))
+  ; Quien empieza y debe practicar a menudo hace sesiones cortas.
+  (if (and (eq ?nivel inicial) (> ?dias 3)) then (bind ?total 30))
+  (bind ?inicio 5)
+  (if (>= ?total 40) then (bind ?inicio 10))
+  (if (>= ?total 75) then (bind ?inicio 15))
+  (bind ?final ?inicio)
+  (if (any-factp ((?a ajuste)) (and (eq ?a:persona ?p) (eq ?a:tipo cierre-prolongado)))
+    then (bind ?final (+ ?final 5)))
+  (bind ?bloque (- ?total ?inicio ?final))
 
-; Evitar primero la repeticion inmediata y despues reutilizar una combinacion.
-; Dentro de cada grupo se ponderan el objetivo y la rotacion de componentes.
-; Los pesos separan las dos primeras decisiones en semanas de hasta siete dias.
-(deffunction MAIN::elegir-sesion (?p ?dia ?anterior)
+  ; El volumen aerobico parte del habitual, redondeado a cinco minutos.
+  (if (neq ?nivel inicial) then
+    (bind ?habitual (max 10 (* 5 (div (+ 2 (div (* ?d ?h) ?dias)) 5))))
+    (if (es-prioridad ?p resistencia) then (bind ?habitual (+ ?habitual 5)))
+    (bind ?tope (min ?tope ?habitual)))
+  ; Si lo prioritario es la resistencia, parte del complemento pasa al aerobico.
+  (if (and (es-prioridad ?p resistencia)
+           (not (or (es-prioridad ?p fuerza) (es-prioridad ?p equilibrio) (es-prioridad ?p flexibilidad))))
+    then (bind ?ejercicios (- ?ejercicios 1)))
+  ; Reservar al menos diez minutos de aerobico; cada ejercicio ocupa cinco.
+  (bind ?ejercicios (max 1 (min ?ejercicios (div (- ?bloque 10) 5))))
+  ; Con una sola aerobica y un solo cierre, la variedad depende del complemento.
+  (if (= 1 (* (contar-familia ?p aerobica) (contar-familia ?p cierre))) then
+    (bind ?ejercicios (min ?ejercicios (- (contar-familia ?p fuerza equilibrio flexibilidad) 1))))
+  (assert (calendario (persona ?p) (numero ?dias) (inicio ?inicio) (bloque ?bloque) (final ?final)
+    (topeAerobico ?tope) (ejercicios ?ejercicios) (esfuerzo ?esfuerzo))))
+
+(deffunction MAIN::veces-usada (?p ?actividad)
+  (return (length$ (find-all-facts ((?s sesion))
+    (and (eq ?s:persona ?p) (member$ ?actividad ?s:complemento))))))
+
+; Anade al primer ejercicio otros de la misma familia hasta llegar a ?n. Si no
+; hay bastantes, sigue con equilibrio o flexibilidad, nunca con mas fuerza.
+(deffunction MAIN::completar-ejercicios (?p ?primero ?familia ?n)
+  (bind ?bloque (create$ ?primero))
+  (foreach ?f (create$ ?familia equilibrio flexibilidad)
+    (do-for-all-facts ((?c candidata)) (and (eq ?c:persona ?p) (eq ?c:familia ?f))
+      (if (and (< (length$ ?bloque) ?n) (not (member$ ?c:actividad ?bloque)))
+        then (bind ?bloque (create$ ?bloque ?c:actividad)))))
+  (return ?bloque))
+
+; Evitar primero la repeticion inmediata y despues reutilizar una sesion.
+; Dentro de cada grupo se ponderan las recomendaciones de la pauta, el objetivo
+; prioritario y la rotacion de actividades. Gana la opcion de menor coste.
+(deffunction MAIN::elegir-sesion (?p ?dia ?anterior ?n)
   (bind ?mejor FALSE)
   (bind ?minimo 10000000)
   (bind ?claveMejor "")
   (do-for-all-facts ((?o opcion-sesion)) (eq ?o:persona ?p)
-    (bind ?coste 0)
+    (bind ?bloque (completar-ejercicios ?p ?o:complemento ?o:familia ?n))
+    (bind ?coste (* 12 (veces-usada ?p ?o:complemento)))
     (bind ?admisible TRUE)
-    (bind ?usosComplemento 0)
     (do-for-all-facts ((?s sesion)) (eq ?s:persona ?p)
+      ; La fuerza necesita un dia de descanso, tambien entre semanas.
       (if (and (eq ?o:familia fuerza) (eq ?s:familiaComplemento fuerza)
                (or (= (- ?dia ?s:dia) 1) (= (- ?dia ?s:dia) 6)))
         then (bind ?admisible FALSE))
-      (if (eq ?s:complemento ?o:complemento) then
-        (bind ?usosComplemento (+ ?usosComplemento 1)))
-      (foreach ?igual (create$ (eq ?s:calentamiento ?o:inicio) (eq ?s:cierre ?o:cierre)
-                               (eq ?s:aerobica ?o:aerobica) (eq ?s:complemento ?o:complemento))
-        (if ?igual then (bind ?coste (+ ?coste 2))))
-      (if (and (eq ?s:calentamiento ?o:inicio) (eq ?s:cierre ?o:cierre)
-               (eq ?s:aerobica ?o:aerobica) (eq ?s:complemento ?o:complemento))
+      (if (eq ?s:aerobica ?o:aerobica) then (bind ?coste (+ ?coste 2)))
+      (if (eq ?s:cierre ?o:cierre) then (bind ?coste (+ ?coste 2)))
+      (if (and (eq ?s:aerobica ?o:aerobica)
+               (subsetp ?s:complemento ?bloque) (subsetp ?bloque ?s:complemento))
         then
-          (bind ?coste (+ ?coste 1000))
-          (if (= ?s:dia ?anterior) then (bind ?coste (+ ?coste 10000)))))
-    ; Un complemento prioritario gana mas turnos, conservando alternativas.
-    (bind ?coste (+ ?coste (* ?usosComplemento 12)))
+          ; Cambiar solo el cierre respecto al dia anterior tambien es poca variedad.
+          (if (= ?s:dia ?anterior) then (bind ?coste (+ ?coste 8)))
+          (if (eq ?s:cierre ?o:cierre) then
+            (bind ?coste (+ ?coste 1000))
+            (if (= ?s:dia ?anterior) then (bind ?coste (+ ?coste 10000))))))
+    (bind ?coste (- ?coste (* 15 ?o:recomendaciones)))
     (if (eq ?o:prioritaria TRUE) then (bind ?coste (- ?coste 18)))
     ; En empate, reservar un turno para fortalecimiento funcional.
     (if (eq ?o:familia fuerza) then (bind ?coste (- ?coste 1)))
-    (bind ?clave (str-cat ?o:complemento "/" ?o:aerobica "/" ?o:inicio "/" ?o:cierre))
+    (bind ?clave (str-cat ?o:complemento "/" ?o:aerobica "/" ?o:cierre))
     (if (and ?admisible (or (< ?coste ?minimo)
                             (and (= ?coste ?minimo) (< (str-compare ?clave ?claveMejor) 0))))
       then (bind ?mejor ?o) (bind ?minimo ?coste) (bind ?claveMejor ?clave)))
@@ -591,16 +766,23 @@
   (return (+ 1 (div (* (- ?i 1) 7) ?n))))
 
 (defrule PLANIFICACION::programar-dia
-  ?cal <- (calendario (persona ?p) (indice ?i) (numero ?n&:(<= ?i ?n))
-                       (principal ?min) (esfuerzo ?esfuerzo))
+  ?cal <- (calendario (persona ?p) (indice ?i) (numero ?n&:(<= ?i ?n)) (inicio ?inicio)
+            (bloque ?bloque) (final ?final) (topeAerobico ?tope) (ejercicios ?max) (esfuerzo ?esfuerzo))
   =>
   (bind ?dia (dia-relativo ?i ?n))
-  (bind ?e (elegir-sesion ?p ?dia (dia-relativo (- ?i 1) ?n)))
-  (assert (sesion (persona ?p) (dia ?dia)
-    (calentamiento (fact-slot-value ?e inicio)) (aerobica (fact-slot-value ?e aerobica))
-    (complemento (fact-slot-value ?e complemento)) (familiaComplemento (fact-slot-value ?e familia))
-    (cierre (fact-slot-value ?e cierre)) (esfuerzo ?esfuerzo)
-    (inicio 10) (principal ?min) (funcional 5) (final 10) (total (+ ?min 25))))
+  (bind ?e (elegir-sesion ?p ?dia (dia-relativo (- ?i 1) ?n) ?max))
+  (bind ?ejercicios (completar-ejercicios ?p (fact-slot-value ?e complemento) (fact-slot-value ?e familia) ?max))
+  (bind ?funcional (* 5 (length$ ?ejercicios)))
+  ; El limite aerobico puede acortar la sesion, pero nunca por debajo de 30 minutos.
+  (bind ?principal (max (min ?tope (- ?bloque ?funcional)) (- 30 ?inicio ?funcional ?final)))
+  (bind ?movilidad (create$))
+  (do-for-all-facts ((?c candidata)) (and (eq ?c:persona ?p) (eq ?c:familia inicio))
+    (bind ?movilidad (create$ ?movilidad ?c:actividad)))
+  (assert (sesion (persona ?p) (dia ?dia) (calentamiento ?movilidad)
+    (aerobica (fact-slot-value ?e aerobica)) (complemento ?ejercicios)
+    (familiaComplemento (fact-slot-value ?e familia)) (cierre (fact-slot-value ?e cierre))
+    (esfuerzo ?esfuerzo) (inicio ?inicio) (principal ?principal) (funcional ?funcional)
+    (final ?final) (total (+ ?inicio ?principal ?funcional ?final))))
   (modify ?cal (indice (+ ?i 1))))
 
 (defrule PLANIFICACION::reunir-programa
@@ -617,7 +799,7 @@
 
 ; Añadir a los objetivos explicados el trabajo complementario realmente elegido.
 (defrule SALIDA::objetivo-programado
-  (sesion (persona ?p) (complemento ?id))
+  (sesion (persona ?p) (complemento $? ?id $?))
   (actividad (id ?id) (objetivo ?o))
   =>
   (assert (objetivo (persona ?p) (tipo ?o))))
@@ -642,7 +824,22 @@
 
 (deffunction MAIN::explicar-actividad (?id)
   (do-for-fact ((?a actividad)) (eq ?a:id ?id)
-    (printout t "    " ?id " (" ?a:objetivo "): " ?a:tecnica " [" ?a:fuente "]" crlf)))
+    (printout t "  " ?id " (" ?a:objetivo "): " ?a:tecnica " [" ?a:fuente "]" crlf)))
+
+(deffunction MAIN::mostrar-sesion (?s)
+  (bind ?p (fact-slot-value ?s persona))
+  (printout t "  Dia " (fact-slot-value ?s dia) " (" (fact-slot-value ?s total) " min)" crlf
+    "    Inicio " (fact-slot-value ?s inicio) " min: empezar muy suave y mover las articulaciones ("
+    (implode$ (fact-slot-value ?s calentamiento)) ")." crlf
+    "    Aerobico " (fact-slot-value ?s principal) " min: " (fact-slot-value ?s aerobica) ", "
+    (descripcion-esfuerzo (fact-slot-value ?s esfuerzo)))
+  (if (any-factp ((?a ajuste)) (and (eq ?a:persona ?p) (eq ?a:tipo por-bloques)))
+    then (printout t ", en bloques de 8-10 min con descansos de 2-3 min"))
+  (printout t "." crlf
+    "    Complemento " (fact-slot-value ?s funcional) " min: "
+    (implode$ (fact-slot-value ?s complemento)) " (5 min por ejercicio, con descansos)." crlf
+    "    Final " (fact-slot-value ?s final) " min: bajar el ritmo poco a poco y acabar con "
+    (fact-slot-value ?s cierre) "." crlf))
 
 (defrule SALIDA::mostrar-resumen
   (declare (salience -40))
@@ -672,6 +869,10 @@
   (do-for-all-facts ((?b bloqueo)) (eq ?b:persona ?p)
     (printout t "  " ?b:motivo crlf))
 
+  (printout t "Actividades preferentes:" crlf)
+  (do-for-all-facts ((?r recomendacion)) (eq ?r:persona ?p)
+    (printout t "  " ?r:actividad ": aconsejada por la guia para " ?r:condicion crlf))
+
   (printout t "Actividades excluidas:" crlf)
   (do-for-all-facts ((?e exclusion)) (eq ?e:persona ?p)
     (printout t "  " ?e:actividad ": " ?e:motivo crlf))
@@ -681,16 +882,17 @@
     then
       (printout t "  Sin programa." crlf)
     else
-      (printout t "  Los bloques incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada." crlf)
+      (do-for-all-facts ((?f frecuencia)) (eq ?f:persona ?p)
+        (printout t "  Dias aconsejados por " ?f:condicion ": " ?f:dias crlf))
+      (printout t "  Los tiempos incluyen pausas; ajustar el esfuerzo a la tolerancia y a la pauta declarada." crlf)
+      (bind ?usadas (create$))
       (do-for-all-facts ((?s sesion)) (eq ?s:persona ?p)
-        (printout t "  Dia " ?s:dia " (" ?s:total " min): " ?s:calentamiento " " ?s:inicio
-          " min, " ?s:aerobica " (" (descripcion-esfuerzo ?s:esfuerzo) "), reduciendo el ritmo al finalizar, " ?s:principal " min, "
-          ?s:complemento " con pausas " ?s:funcional " min, "
-          ?s:cierre " y recuperacion " ?s:final " min." crlf)
-        (explicar-actividad ?s:calentamiento)
-        (explicar-actividad ?s:aerobica)
-        (explicar-actividad ?s:complemento)
-        (explicar-actividad ?s:cierre))))
+        (mostrar-sesion ?s)
+        (foreach ?a (create$ ?s:calentamiento ?s:aerobica ?s:complemento ?s:cierre)
+          (if (not (member$ ?a ?usadas)) then (bind ?usadas (create$ ?usadas ?a)))))
+      (printout t "Como se hace cada ejercicio:" crlf)
+      (printout t "  Movilidad: 5 o 6 repeticiones lentas. Fuerza: 2 series de 8 a 15, sin aguantar la respiracion. Estiramientos: de 10 a 30 segundos, sin dolor." crlf)
+      (foreach ?a ?usadas (explicar-actividad ?a))))
 
 ; -----------------------------------------------------------------------------
 ; 8. Entrevista
@@ -753,15 +955,15 @@
   (bind ?h 0)
   (bind ?exp iniciando)
   (if (> ?d 0) then
-    (bind ?h (entero "Minutos habituales por dia activo" 1 1440))
+    (bind ?h (entero "Minutos habituales por dia activo" 1 600))
     (if (eq ?h FALSE) then (return FALSE))
     (bind ?exp (menu "En que fase del programa se encuentra?" FALSE iniciando inicial_superado objetivo_alcanzado sin_respuesta))
     (if (eq ?exp FALSE) then (return FALSE)))
   (bind ?dias (entero "Dias disponibles por semana" 0 7))
   (if (eq ?dias FALSE) then (return FALSE))
-  (bind ?agenda (entero "Minutos disponibles por sesion" 0 1440))
+  (bind ?agenda (entero "Minutos disponibles por sesion" 0 240))
   (if (eq ?agenda FALSE) then (return FALSE))
-  (bind ?tolerados (entero "Minutos tolerados en total, con descansos y dentro de su pauta" 0 1440))
+  (bind ?tolerados (entero "Minutos tolerados en total, con descansos y dentro de su pauta" 0 240))
   (if (eq ?tolerados FALSE) then (return FALSE))
   (bind ?v (nth$ 1 (find-all-facts ((?v vocabulario)) TRUE)))
   (bind ?mat (menu "De que material dispone?" TRUE (fact-slot-value ?v materiales) desconocido))
@@ -774,15 +976,11 @@
   (if (eq ?ok si) then
     (bind ?limite (menu "Que techo de esfuerzo cualitativo consta en su pauta?" FALSE sin_dato suave conversacional))
     (if (eq ?limite FALSE) then (return FALSE)))
-  (bind ?alcance individual)
   (bind ?indicadas (create$))
-  (if (and (eq ?ok si) (eq ?cond (create$ colesterol)) (neq ?aut dependiente)) then
-    (bind ?alcance (menu "La indicacion enumera actividades o permite expresamente actividad general?" FALSE individual catalogo_general))
-    (if (eq ?alcance FALSE) then (return FALSE)))
-  (if (and (eq ?ok si) (neq ?alcance catalogo_general)) then
+  (if (eq ?ok si) then
     (bind ?catalogo (create$))
     (do-for-all-facts ((?a actividad)) TRUE (bind ?catalogo (create$ ?catalogo ?a:id)))
-    (bind ?indicadas (menu "Que actividades incluye expresamente la pauta, contando inicio y cierre?" TRUE ?catalogo))
+    (bind ?indicadas (menu "Si la pauta solo permite algunas actividades, indicalas, contando inicio y cierre. Si no las limita, escribe 0." TRUE ?catalogo))
     (if (eq ?indicadas FALSE) then (return FALSE)))
   (bind ?id (gensym*))
   (while (any-factp ((?p Persona)) (eq ?p:id ?id)) do (bind ?id (gensym*)))
@@ -790,7 +988,7 @@
     (caidasRecientes ?caidas) (supervisionDisponible ?sup) (autorizacionMedica ?ok)
     (diasActividadHabitual ?d) (minutosActividadHabitual ?h) (experienciaPrograma ?exp)
     (diasDisponibles ?dias) (minutosDisponibles ?agenda) (minutosTolerados ?tolerados)
-    (disponeMaterial ?mat) (tieneCondicion ?cond) (alcancePauta ?alcance)
+    (disponeMaterial ?mat) (tieneCondicion ?cond)
     (actividadesIndicadas ?indicadas) (esfuerzoIndicado ?limite)))
   (return ?id))
 
