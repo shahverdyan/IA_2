@@ -49,7 +49,7 @@
     (tieneCondicion cardiovascular)
     (disponeMaterial silla banda_elastica)
     (actividadesIndicadas movilidad_hombros paseo levantarse_silla equilibrio_apoyo estirar_munecas))
-  (esperado (persona cardiovascular) (numero 3))
+  (esperado (persona cardiovascular) (numero 5))
 
   (Persona (id diabetes-sin-pauta)
     (edad 69)
@@ -130,7 +130,7 @@
     (minutosTolerados 40)
     (tieneCondicion)
     (disponeMaterial))
-  (esperado (persona sin-material) (numero 0))
+  (esperado (persona sin-material) (numero 3))
 
   (Persona (id dos-dias)
     (edad 69)
@@ -195,7 +195,7 @@
     (tieneCondicion diabetes neuropatia_pies colesterol)
     (disponeMaterial silla bicicleta_estatica)
     (actividadesIndicadas movilidad_hombros paseo levantarse_silla equilibrio_apoyo estirar_munecas bici_estatica))
-  (esperado (persona alternativa-bicicleta) (numero 3))
+  (esperado (persona alternativa-bicicleta) (numero 4))
 
   (Persona (id neuropatia-sin-bicicleta)
     (edad 69)
